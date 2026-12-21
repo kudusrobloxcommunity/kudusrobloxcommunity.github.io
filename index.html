@@ -59,7 +59,7 @@ header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 8
 .live b{font-size:1.5rem;font-weight:800}
 .live span{font-size:.8rem;color:#aab3d1;display:flex;align-items:center;gap:6px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,176,111,.25)}
-.dot.g{background:#8b93a8;box-shadow:none}
+.h1s{display:block;font-size:.42em;font-weight:700;color:#7fb2ff;letter-spacing:.02em;margin-top:8px}.webstat{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}.dot.b{background:#335fff;box-shadow:0 0 0 3px rgba(51,95,255,.3)}.dot.g{background:#8b93a8;box-shadow:none}
 .hero-art{position:relative;justify-self:center;width:min(380px,100%);aspect-ratio:1}
 .hero-art .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(120,150,255,.35)}
 .hero-art .ring.r2{inset:9%;border-style:dashed;animation:spin 40s linear infinite}
@@ -220,16 +220,21 @@ pre{margin:0;padding:18px;overflow:auto;background:#0b0c0f;color:#d8dbe2;font:13
   <div class="hero">
     <div>
       <span class="badge"><img src="logo-k3.png" alt="K3">KRC × K3 Community</span>
-      <h1>Main bareng, bikin map, dan berbagi ilmu Roblox.</h1>
-      <p>Kudus Roblox Community adalah rumah bagi pemain, builder, dan scripter Roblox di Kudus . Khusus member usia 17+ yang berdomisili di Kudus.</p>
+      <h1>Kudus Roblox Community<small class="h1s">Kudus Kota Kretek (K3)</small></h1>
+      <p>Komunitas pemain Roblox asal Kudus untuk mabar, ikut event, dan main di map buatan komunitas seperti K3 Derelict dan Starlight. Terbuka untuk member usia 17+ yang berdomisili di Kudus.</p>
       <div class="btns">
         <a class="btn pri" id="heroDiscord" target="_blank" rel="noopener">Gabung Discord</a>
         <a class="btn sec" href="#event">Lihat Event</a>
       </div>
       <div class="live">
         <div><b id="mCount">–</b><span>Member Discord</span></div>
-        <div><b id="oCount">–</b><span><i class="dot"></i>Sedang online</span></div>
+        <div><b id="oCount">–</b><span><i class="dot"></i>Online di Discord</span></div>
         <div><b id="mapCount">–</b><span>Map komunitas</span></div>
+      </div>
+      <div class="live webstat">
+        <div><b id="wOn">–</b><span><i class="dot b"></i>Online di web</span></div>
+        <div><b id="wDay">–</b><span>Pengunjung hari ini</span></div>
+        <div><b id="wTot">–</b><span>Total pengunjung</span></div>
       </div>
     </div>
     <div class="hero-art"><i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i><img src="logo-krc.png" alt="Kudus Roblox Community"></div>
@@ -526,6 +531,23 @@ fetch(`https://discord.com/api/v10/invites/${DATA.discordInvite}?with_counts=tru
     if(d.approximate_member_count!=null){$("#mCount").textContent=fmt(d.approximate_member_count);$("#mCount2")&&($("#mCount2").textContent=fmt(d.approximate_member_count));}
     if(d.approximate_presence_count!=null){$("#oCount").textContent=fmt(d.approximate_presence_count);}
   }).catch(()=>{$("#oCount").parentElement.querySelector(".dot").classList.add("g")});
+
+/* statistik pengunjung web (abacus, tanpa login) */
+{const NS="krc-k3-web",API="https://abacus.jasoncameron.dev",now=()=>Date.now();
+ const hit=k=>fetch(`${API}/hit/${NS}/${k}`).then(r=>r.ok?r.json():{value:0}).then(d=>d.value||0).catch(()=>null);
+ const get=k=>fetch(`${API}/get/${NS}/${k}`).then(r=>r.ok?r.json():{value:0}).then(d=>d.value||0).catch(()=>null);
+ const put=(id,v)=>{if(v!=null)$(id).textContent=fmt(v)};
+ const day=new Date(now()+7*3600e3).toISOString().slice(0,10).replace(/-/g,"");
+ let ss={};try{ss=sessionStorage}catch(e){}
+ const first=!ss.krcSeen;try{ss.krcSeen="1"}catch(e){}
+ (first?hit("total"):get("total")).then(v=>put("#wTot",v));
+ let ls={};try{ls=localStorage}catch(e){}
+ const newToday=ls.krcDay!==day;try{ls.krcDay=day}catch(e){}
+ (newToday?hit("day-"+day):get("day-"+day)).then(v=>put("#wDay",v));
+ const B=120e3,bk=()=>Math.floor(now()/B);let last=-1;
+ const ping=async()=>{const b=bk();let v;if(b!==last){last=b;v=await hit("on-"+b)}else v=await get("on-"+b);
+   const p=await get("on-"+(b-1));if(v!=null)put("#wOn",Math.max(1,v,(now()%B<30e3?p||0:0)))};
+ ping();setInterval(()=>{if(!document.hidden)ping()},30e3);}
 
 /* event utama */
 const E=DATA.eventUtama, ed=wib(E.tanggal);
