@@ -185,7 +185,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:30px 0 40px;back
 .mtop,.mbot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px}
 .mtop{border-bottom:1px solid var(--line)}.mbot{border-top:1px solid var(--line);font-size:.86rem;color:var(--muted);flex-wrap:wrap}
 pre{margin:0;padding:18px;overflow:auto;background:#0b0c0f;color:#d8dbe2;font:13px/1.6 'JetBrains Mono',monospace;flex:1}
-.imgmodal img{max-height:90vh;max-width:100%;border-radius:10px}
+.rbox{width:min(560px,100%)}.rbody{padding:18px;display:grid;gap:14px;overflow:auto}.rsub{color:var(--muted);font-size:.92rem}.rlist{display:grid;gap:10px}.radm{display:flex;align-items:center;gap:12px;padding:12px 14px;flex-wrap:wrap}.rav{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c)}.rinf{display:flex;flex-direction:column;flex:1;min-width:140px}.rinf span{font-size:.8rem;color:var(--muted)}.rinf code{font-size:.85rem;color:#7fb2ff}.ract{display:flex;gap:8px;flex-wrap:wrap}.rhow{font-size:.85rem;color:var(--muted);background:var(--s2);border-radius:8px;padding:10px 12px}.rbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.imgmodal img{max-height:90vh;max-width:100%;border-radius:10px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,100px);opacity:0;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:8px;font-weight:700;z-index:200;transition:.25s}
 .toast.show{transform:translate(-50%,0);opacity:1}
 
@@ -307,6 +307,15 @@ pre{margin:0;padding:18px;overflow:auto;background:#0b0c0f;color:#d8dbe2;font:13
   <pre><code id="mC"></code></pre>
   <div class="mbot"><span id="mI"></span><button class="btn pri sm" id="mCopy">Salin script</button></div>
 </div></div>
+<div class="modal" id="regModal"><div class="mbox rbox">
+  <div class="mtop"><h3>Daftar BBQ: pilih admin</h3><button class="icon-btn" id="regX" aria-label="Tutup">✕</button></div>
+  <div class="rbody">
+    <p class="rsub">Chat salah satu admin di Discord untuk mendaftar.</p>
+    <div class="rlist" id="regList"></div>
+    <div class="rhow"><b>Cara chat:</b> salin username admin, gabung server KRC, lalu cari username itu di daftar member dan kirim pesan. Bisa juga lewat tombol <i>Salin pesan</i> agar tinggal tempel.</div>
+    <div class="rbtns"><button class="btn sec sm" id="regMsg" type="button">Salin pesan pendaftaran</button><a class="btn pri sm" id="regSrv" target="_blank" rel="noopener">Buka server Discord KRC</a></div>
+  </div>
+</div></div>
 <div class="modal imgmodal" id="imgModal"><img id="imgBig" alt=""></div>
 <div class="toast" id="toast">Tersalin</div>
 
@@ -335,7 +344,12 @@ const DATA = {
     jam: "19:00 WIB – selesai",
     lokasi: "Kedai Bougenvill",
     alamat: "Wergu Wetan, Kec. Kota Kudus, Kabupaten Kudus",
-    catatan: "Boleh mengajak teman dan saudara dari luar komunitas K3/KRC. Event ini terbuka untuk umum."
+    catatan: "Boleh mengajak teman dan saudara dari luar komunitas K3/KRC. Event ini terbuka untuk umum.",
+    // admin pendaftaran: username Discord; userId = ID angka Discord (opsional, agar tombol langsung buka profil)
+    adminDaftar: [
+      { nama:"Vio", peran:"Admin Medsos I", username:"viookk", userId:"" },
+      { nama:"Elsa", peran:"Admin Server II", username:"els100404", userId:"" }
+    ]
   },
 
   event: [
@@ -566,7 +580,7 @@ $("#featEvent").innerHTML=`
     <div class="cd" id="cd"><div><b id="cD">0</b><span>Hari</span></div><div><b id="cH">0</b><span>Jam</span></div><div><b id="cM">0</b><span>Menit</span></div><div><b id="cS">0</b><span>Detik</span></div></div>
     <div class="note">${esc(E.catatan)}</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn pri" href="${esc(L.discord)}" target="_blank" rel="noopener">Daftar via chat admin Discord</a>
+      <button class="btn pri" id="regBtn" type="button">Daftar via chat admin Discord</button>
       <a class="btn sec" href="${esc(L.tiktok)}" target="_blank" rel="noopener">DM TikTok KRC</a>
       <a class="btn sec" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(E.lokasi+' '+E.alamat)}" target="_blank" rel="noopener">Buka di Maps</a>
     </div>
@@ -577,6 +591,14 @@ const tick=()=>{let t=Math.max(0,ed-new Date())/1000;const p=n=>String(Math.floo
 const ti=setInterval(tick,1000);tick();
 $("#posterBox").onclick=()=>{$("#imgBig").src=E.poster;$("#imgModal").classList.add("open")};
 $("#imgModal").onclick=()=>$("#imgModal").classList.remove("open");
+{const AD=E.adminDaftar||[],toast=t=>{$("#toast").textContent=t;$("#toast").classList.add("show");setTimeout(()=>$("#toast").classList.remove("show"),1600)};
+ const copy=async v=>{try{await navigator.clipboard.writeText(v)}catch{const t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}};
+ $("#regSrv").href=L.discord;
+ $("#regList").innerHTML=AD.map((a,i)=>`<div class="card radm"><div class="rav" style="--c:${i?"#335fff":"#00b06f"}">${esc(a.nama.charAt(0))}</div><div class="rinf"><b>${esc(a.nama)}</b><span>${esc(a.peran)}</span><code>@${esc(a.username)}</code></div><div class="ract"><button class="btn sec sm" data-cp="${esc(a.username)}" type="button">Salin username</button><a class="btn pri sm" href="${a.userId?"https://discord.com/users/"+encodeURIComponent(a.userId):esc(L.discord)}" target="_blank" rel="noopener" data-cp2="${esc(a.username)}">Chat ${esc(a.nama)}</a></div></div>`).join("");
+ $("#regList").onclick=async e=>{const b=e.target.closest("[data-cp]");if(b){e.preventDefault();await copy(b.dataset.cp);toast("Username @"+b.dataset.cp+" tersalin")}const c=e.target.closest("[data-cp2]");if(c){await copy(c.dataset.cp2);toast("@"+c.dataset.cp2+" tersalin, cari di Discord")}};
+ $("#regMsg").onclick=async()=>{await copy(`Halo admin KRC, saya mau daftar ${E.judul} (${E.jam}, ${E.lokasi}).\nNama/username Roblox: \nJumlah orang yang ikut: `);toast("Pesan pendaftaran tersalin")};
+ const rc=()=>$("#regModal").classList.remove("open");
+ $("#regBtn").onclick=()=>$("#regModal").classList.add("open");$("#regX").onclick=rc;$("#regModal").onclick=e=>{if(e.target.id==="regModal")rc()};document.addEventListener("keydown",e=>{if(e.key==="Escape")rc()});}
 
 const now=new Date();
 const evs=DATA.event.map(e=>({...e,d:wib(e.tanggal)})).sort((a,b)=>a.d-b.d);
