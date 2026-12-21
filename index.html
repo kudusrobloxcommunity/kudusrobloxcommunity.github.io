@@ -342,9 +342,11 @@ const DATA = {
     poster: "poster-bbq-2026.webp",
     tanggal: "2026-12-24T19:00",
     jam: "19:00 WIB – selesai",
-    lokasi: "Kedai Bougenvill",
+    lokasi: "Bougenvile Wergu",
+    iuran: "Rp30.000/orang",
+    formDaftar: "https://docs.google.com/forms/d/e/1FAIpQLSfICadY9DLWhzVIMpVwT4ek7wfmPi-dL02TDAGKZVMLnmFIWg/viewform",
     alamat: "Wergu Wetan, Kec. Kota Kudus, Kabupaten Kudus",
-    catatan: "Boleh mengajak teman dan saudara dari luar komunitas K3/KRC. Event ini terbuka untuk umum.",
+    catatan: "Terbuka untuk umum. Boleh mengajak teman atau saudara dari luar komunitas K3, dengan iuran yang sama. Daftar lewat formulir dan upload bukti transfer di sana.",
     // admin pendaftaran: username Discord; userId = ID angka Discord (opsional, agar tombol langsung buka profil)
     adminDaftar: [
       { nama:"Vio", peran:"Admin Medsos I", username:"viookk", userId:"" },
@@ -353,12 +355,12 @@ const DATA = {
   },
 
   event: [
-    { tanggal:"2026-12-24T19:00", judul:"BBQ Akhir Tahun K3 2026", isi:"Kumpul bareng di Kedai Bougenvill, Kudus. Terbuka untuk umum.", lokasi:"Kedai Bougenvill" },
+    { tanggal:"2026-12-24T19:00", judul:"BBQ Akhir Tahun K3 2026", isi:"Kumpul bareng di Bougenvile Wergu, Kudus. Iuran Rp30.000/orang, terbuka untuk umum.", lokasi:"Bougenvile Wergu" },
     { tanggal:"2026-12-19T19:00", judul:"Opening Map Derelict", isi:"Pembukaan resmi map Derelict bersama seluruh staf.", lokasi:"Roblox" }
   ],
 
   pengumuman: [
-    { tanggal:"2026-12-21", label:"Event", judul:"BBQ Akhir Tahun K3 2026", isi:"Kamis, 24 Desember 2026 pukul 19:00 WIB di Kedai Bougenvill. Ajak teman dan saudara!" },
+    { tanggal:"2026-12-21", label:"Event", judul:"BBQ Akhir Tahun K3 2026", isi:"Kamis, 24 Desember 2026 pukul 19:00 WIB di Bougenvile Wergu. Iuran Rp30.000/orang, daftar lewat formulir." },
     { tanggal:"2026-12-20", label:"Info", judul:"Web resmi KRC rilis", isi:"Semua info resmi komunitas sekarang ada di sini. Simpan link-nya ya." },
     { tanggal:"2026-12-21", label:"Aturan", judul:"Rules Server KRC", isi:"15 aturan resmi untuk semua member. Baca di menu Rules. Melanggar? Timeout/Kick!" },
     { tanggal:"2026-12-21", label:"Info", judul:"Jual Beli & Sharing Script ditutup sementara", isi:"Kedua fitur off dulu sampai ada pengumuman berikutnya di Discord." }
@@ -576,11 +578,12 @@ $("#featEvent").innerHTML=`
       <div class="fact"><small>Tanggal</small><b>${tgl(ed)}</b></div>
       <div class="fact"><small>Waktu</small><b>${esc(E.jam)}</b></div>
       <div class="fact"><small>Lokasi</small><b>${esc(E.lokasi)}</b><div style="font-size:.8rem;color:var(--muted)">${esc(E.alamat)}</div></div>
+      ${E.iuran?`<div class="fact"><small>Iuran</small><b>${esc(E.iuran)}</b></div>`:""}
     </div>
     <div class="cd" id="cd"><div><b id="cD">0</b><span>Hari</span></div><div><b id="cH">0</b><span>Jam</span></div><div><b id="cM">0</b><span>Menit</span></div><div><b id="cS">0</b><span>Detik</span></div></div>
     <div class="note">${esc(E.catatan)}</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn pri" id="regBtn" type="button">Daftar via chat admin Discord</button>
+      ${E.formDaftar?`<a class="btn pri" href="${esc(E.formDaftar)}" target="_blank" rel="noopener">Daftar sekarang</a>`:`<button class="btn pri" id="regBtn" type="button">Daftar via chat admin</button>`}
       <a class="btn sec" href="${esc(L.tiktok)}" target="_blank" rel="noopener">DM TikTok KRC</a>
       <a class="btn sec" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(E.lokasi+' '+E.alamat)}" target="_blank" rel="noopener">Buka di Maps</a>
     </div>
@@ -598,7 +601,7 @@ $("#imgModal").onclick=()=>$("#imgModal").classList.remove("open");
  $("#regList").onclick=async e=>{const b=e.target.closest("[data-cp]");if(b){e.preventDefault();await copy(b.dataset.cp);toast("Username @"+b.dataset.cp+" tersalin")}const c=e.target.closest("[data-cp2]");if(c){await copy(c.dataset.cp2);toast("@"+c.dataset.cp2+" tersalin, cari di Discord")}};
  $("#regMsg").onclick=async()=>{await copy(`Halo admin KRC, saya mau daftar ${E.judul} (${E.jam}, ${E.lokasi}).\nNama/username Roblox: \nJumlah orang yang ikut: `);toast("Pesan pendaftaran tersalin")};
  const rc=()=>$("#regModal").classList.remove("open");
- $("#regBtn").onclick=()=>$("#regModal").classList.add("open");$("#regX").onclick=rc;$("#regModal").onclick=e=>{if(e.target.id==="regModal")rc()};document.addEventListener("keydown",e=>{if(e.key==="Escape")rc()});}
+ if($("#regBtn"))$("#regBtn").onclick=()=>$("#regModal").classList.add("open");$("#regX").onclick=rc;$("#regModal").onclick=e=>{if(e.target.id==="regModal")rc()};document.addEventListener("keydown",e=>{if(e.key==="Escape")rc()});}
 
 const now=new Date();
 const evs=DATA.event.map(e=>({...e,d:wib(e.tanggal)})).sort((a,b)=>a.d-b.d);
