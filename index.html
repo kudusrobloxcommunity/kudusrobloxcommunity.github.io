@@ -356,7 +356,8 @@ const DATA = {
 
   event: [
     { tanggal:"2026-12-24T19:00", judul:"BBQ Akhir Tahun K3 2026", isi:"Kumpul bareng di Bougenvile Wergu, Kudus. Iuran Rp30.000/orang, terbuka untuk umum.", lokasi:"Bougenvile Wergu" },
-    { tanggal:"2026-12-19T19:00", judul:"Opening Map Derelict", isi:"Pembukaan resmi map Derelict bersama seluruh staf.", lokasi:"Roblox" }
+    { tanggal:"", segera:true, judul:"Opening Map K3 Derelict", isi:"Pembukaan resmi map K3 Derelict bersama seluruh staf. Tanggal menyusul, pantau pengumuman di Discord dan TikTok.", lokasi:"Roblox" },
+    { tanggal:"", segera:true, judul:"Gathering Kudus Roblox x Jepara Roblox x Demak Roblox", isi:"Kumpul bareng komunitas Roblox Kudus, Jepara, dan Demak. Tanggal dan lokasi menyusul, pantau pengumuman di Discord dan TikTok.", lokasi:"Menyusul" }
   ],
 
   pengumuman: [
@@ -369,7 +370,7 @@ const DATA = {
   // placeId = angka di link roblox.com/games/ANGKA
   // gambar = foto/logo sebagai sampul; logo = logo kecil di atas ilustrasi
   map: [
-    { nama:"K3 Derelict", tag:"Hangout · Musik", placeId:"", gambar:"", logo:"logo-k3.png", tema:0, status:"Aktif" },
+    { nama:"K3 Derelict", tag:"Hangout · Musik", placeId:"", gambar:"", logo:"logo-k3.png", tema:0, status:"Coming Soon" },
     { nama:"Starlight SL v2", tag:"Hangout · Santai", placeId:"", gambar:"logo-starlight.jpg", logo:"", tema:3, status:"Perbaikan" },
     { nama:"Tower Ray", tag:"Obby · Semua umur", placeId:"", gambar:"", logo:"", tema:1, status:"Aktif" },
     { nama:"Jeku V2", tag:"Mountain · Sakura", placeId:"", gambar:"", logo:"", tema:2, status:"Aktif" },
@@ -604,17 +605,17 @@ $("#imgModal").onclick=()=>$("#imgModal").classList.remove("open");
  if($("#regBtn"))$("#regBtn").onclick=()=>$("#regModal").classList.add("open");$("#regX").onclick=rc;$("#regModal").onclick=e=>{if(e.target.id==="regModal")rc()};document.addEventListener("keydown",e=>{if(e.key==="Escape")rc()});}
 
 const now=new Date();
-const evs=DATA.event.map(e=>({...e,d:wib(e.tanggal)})).sort((a,b)=>a.d-b.d);
-$("#evList").innerHTML=[...evs.filter(e=>e.d>now),...evs.filter(e=>e.d<=now).reverse()].map(e=>{const p=e.d<=now;return `<div class="card ev ${p?"past":""}">
-  <div class="cal"><b>${BLN[e.d.getMonth()]}</b><span>${e.d.getDate()}</span></div>
-  <div><h3>${esc(e.judul)}</h3><p>${esc(e.isi)}</p><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${p?'<span class="chip">Selesai</span>':'<span class="chip g">Akan datang</span>'}<span class="chip">${esc(e.lokasi)}</span></div></div></div>`}).join("");
+const evs=DATA.event.filter(e=>!e.segera).map(e=>({...e,d:wib(e.tanggal)})).sort((a,b)=>a.d-b.d),evS=DATA.event.filter(e=>e.segera);
+$("#evList").innerHTML=[...evs.filter(e=>e.d>now),...evS,...evs.filter(e=>e.d<=now).reverse()].map(e=>{const s=!!e.segera,p=!s&&e.d<=now;return `<div class="card ev ${p?"past":""}">
+  <div class="cal">${s?'<b>SOON</b><span>?</span>':`<b>${BLN[e.d.getMonth()]}</b><span>${e.d.getDate()}</span>`}</div>
+  <div><h3>${esc(e.judul)}</h3><p>${esc(e.isi)}</p><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${s?'<span class="chip y">Coming Soon</span>':p?'<span class="chip">Selesai</span>':'<span class="chip g">Akan datang</span>'}<span class="chip">${esc(e.lokasi)}</span></div></div></div>`}).join("");
 
 /* map */
 const PAL=[["#0b1a3a","#2f6fed","#38e1ff"],["#1a1033","#7c3aed","#f4a259"],["#0b2a33","#0891b2","#a5f3fc"],["#0a1226","#1e3a8a","#e0f2fe"],["#0d2a22","#059669","#f4a259"],["#2a0f2e","#c026d3","#38e1ff"]];
 const art=i=>{const [a,b,c]=PAL[i%PAL.length];let g="";for(let k=0;k<9;k++)g+=`<path d="M${k*25} 0V200M0 ${k*25}H200" stroke="${c}" stroke-opacity=".12"/>`;
   return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="t${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="200" height="200" fill="url(#t${i})"/>${g}
   <g transform="translate(100 112)"><path d="M0 -46 L40 -23 L0 0 L-40 -23Z" fill="${c}" fill-opacity=".9"/><path d="M-40 -23 L0 0 L0 46 L-40 23Z" fill="${b}"/><path d="M40 -23 L0 0 L0 46 L40 23Z" fill="${a}"/><ellipse cx="0" cy="-23" rx="11" ry="6" fill="#fff" fill-opacity=".85"/></g></svg>`};
-const stC=s=>s==="Aktif"?"g":s==="Segera"?"y":"b";
+const stC=s=>s==="Aktif"?"g":(s==="Segera"||s==="Coming Soon")?"y":"b";
 $("#groupLink").style.display=DATA.grupRoblox?"":"none";if(DATA.grupRoblox)$("#groupLink").href=DATA.grupRoblox;
 const drawMaps=(q="")=>{$("#mapList").innerHTML=DATA.map.map((m,i)=>({m,i})).filter(({m})=>!q||(m.nama+m.tag).toLowerCase().includes(q)).map(({m,i})=>{
   const href=m.placeId?`https://www.roblox.com/games/${encodeURIComponent(m.placeId)}`:"";
