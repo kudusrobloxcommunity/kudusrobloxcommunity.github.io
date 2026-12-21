@@ -4,464 +4,345 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kudus Roblox Community</title>
-<meta name="description" content="Kudus Roblox Community x K3 — event, map, sharing script, jual beli, dan komunitas Roblox.">
+<meta name="description" content="Kudus Roblox Community × K3 — event, map, sharing script, jual beli, dan komunitas Roblox di Kudus.">
 <link rel="icon" href="logo-krc.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --orange:#f4a259; --orange2:#ffb877; --ink:#141428;
-  --violet:#2f6fed; --violet2:#38bdf8; --lav:#bae6fd; --cyan:#38e1ff;
-}
-[data-theme="dark"]{
-  --bg:#0b1020; --bg2:#0e1630; --card:#141d38; --card2:#1b2747; --line:#26345a;
-  --text:#eef4ff; --muted:#9fb0d0; --hero1:#12306b; --hero2:#0b1020; --ribbon:#10244d;
-}
-[data-theme="light"]{
-  --bg:#f3f7ff; --bg2:#e8f0ff; --card:#ffffff; --card2:#eef4ff; --line:#d3e0f7;
-  --text:#0f1b33; --muted:#52627f; --hero1:#12306b; --hero2:#0b1020; --ribbon:#2f6fed;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+[data-theme="dark"]{--bg:#111216;--bg2:#16181c;--s1:#1f2125;--s2:#2a2c30;--line:#34373c;--text:#ffffff;--muted:#a7a9ad;--soft:#d6d7d9}
+[data-theme="light"]{--bg:#f2f4f5;--bg2:#e9ecee;--s1:#ffffff;--s2:#f0f2f3;--line:#dde1e4;--text:#111216;--muted:#5f6368;--soft:#33363a}
+:root{--blue:#335fff;--blue2:#4f75ff;--green:#00b06f;--gold:#f7b500;--red:#e2231a;--r:10px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:15px;overflow-x:clip;transition:background .3s,color .3s}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.wrap{width:min(1180px,90%);margin:0 auto}
-h1,h2,h3,.display{font-family:'Lilita One',cursive;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+.wrap{width:min(1240px,92%);margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.01em;line-height:1.15}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ===== NAV ===== */
-header{position:fixed;top:0;left:0;right:0;z-index:60;transition:.3s}
-header.scrolled{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.18)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px}
-.brand img{height:46px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
-.brand span{font-family:'Lilita One';font-size:1.25rem;letter-spacing:1px;color:#fff;-webkit-text-stroke:.5px var(--ink)}
-[data-theme="light"] header:not(.scrolled) .brand span{color:#fff}
-[data-theme="light"] header.scrolled .brand span{color:var(--text);-webkit-text-stroke:0}
-.menu{display:flex;align-items:center;gap:4px;list-style:none}
-.menu a{display:block;padding:7px 13px;border-radius:30px;font-weight:500;font-size:.95rem;color:#fff;transition:.2s}
-header.scrolled .menu a{color:var(--text)}
-.menu a:hover{background:rgba(255,255,255,.12)}
-.menu a.active{background:var(--violet);color:#fff!important}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:30px;font-weight:700;font-size:.92rem;border:none;cursor:pointer;font-family:inherit;transition:.2s}
-.pill.or{background:var(--orange);color:var(--ink);box-shadow:0 4px 0 #c97a35}
-.pill.or:hover{transform:translateY(-2px);box-shadow:0 6px 0 #c97a35}
-.pill.wh{background:#fff;color:var(--ink);box-shadow:0 4px 0 #c9c7e8}
-.pill.wh:hover{transform:translateY(-2px)}
-.pill.gh{background:var(--card2);color:var(--text);border:2px solid var(--line)}
-.pill.sm{padding:6px 14px;font-size:.82rem}
-.right{display:flex;align-items:center;gap:10px}
-.toggle{display:flex;background:rgba(20,20,40,.55);border-radius:30px;padding:3px;border:1px solid rgba(255,255,255,.1)}
-.toggle button{border:none;background:none;color:#cfcfff;font-family:inherit;font-weight:700;font-size:.68rem;letter-spacing:1px;padding:5px 10px;border-radius:30px;cursor:pointer}
-.toggle button.on{background:var(--orange);color:var(--ink)}
-.burger{display:none;background:var(--orange);border:none;border-radius:10px;width:40px;height:40px;font-size:1.2rem;cursor:pointer;color:var(--ink)}
+/* NAV */
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.02rem;flex:none}
+.brand img{height:38px}
+.menu{display:flex;gap:2px;list-style:none}
+.menu a{display:block;padding:8px 12px;border-radius:8px;font-weight:600;font-size:.92rem;color:var(--muted);transition:.15s}
+.menu a:hover{color:var(--text);background:var(--s1)}
+.menu a.active{color:var(--text)}
+.search{flex:1;max-width:340px;margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--s1);border:1px solid var(--line);border-radius:8px;padding:0 12px;height:38px}
+.search input{flex:1;background:none;border:none;color:var(--text);font:inherit;font-size:.9rem;outline:none}
+.icon-btn{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--s1);color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none}
+.burger{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:8px;font-weight:700;font-size:.92rem;border:1px solid transparent;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{background:var(--blue2)}
+.btn.sec{background:var(--s2);color:var(--text);border-color:var(--line)}.btn.sec:hover{border-color:var(--muted)}
+.btn.play{background:var(--green);color:#fff}.btn.play:hover{filter:brightness(1.1)}
+.btn.sm{height:34px;padding:0 12px;font-size:.84rem}
+.btn.full{width:100%}
 
-/* ===== HERO ===== */
-.hero{position:relative;min-height:100vh;padding-top:72px;overflow:hidden;background:radial-gradient(ellipse at 72% 38%,rgba(56,189,248,.30),transparent 55%),radial-gradient(ellipse at 12% 85%,rgba(244,162,89,.12),transparent 50%),linear-gradient(180deg,#071022 0%,#0c1b3d 60%,#0b1226 100%)}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 80%);pointer-events:none}
-body{background-image:linear-gradient(rgba(56,189,248,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.035) 1px,transparent 1px);background-size:48px 48px}
-.cube{position:absolute;width:var(--s);height:var(--s);z-index:1;opacity:.85;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:float var(--d) ease-in-out infinite;animation-delay:var(--w,0s)}
-@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(7deg)}}
-.hud{transform-origin:50% 50%;animation:spin 30s linear infinite}
-.hud.rev{animation-duration:45s;animation-direction:reverse}
-.scan{animation:scan 4s ease-in-out infinite}
-@keyframes scan{0%,100%{opacity:.25}50%{opacity:.9}}
-.stars{position:absolute;inset:0;pointer-events:none}
-.star{position:absolute;background:#fff;border-radius:50%;animation:tw 3s ease-in-out infinite}
-.spark{position:absolute;color:#fff;font-size:14px;animation:tw 4s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-.hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;min-height:calc(100vh - 72px - 150px)}
-.hero h1{font-size:clamp(2.6rem,6.4vw,5.4rem);color:#fff;text-shadow:0 4px 0 rgba(20,20,40,.35)}
-.hero p{color:#e3e2ff;font-size:1.12rem;max-width:460px;margin:20px 0 28px}
-.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
-.collab{display:inline-flex;align-items:center;gap:10px;background:rgba(20,20,40,.45);border:1px solid rgba(255,255,255,.15);border-radius:30px;padding:6px 14px 6px 8px;margin-bottom:20px;font-size:.82rem;font-weight:600;color:#fff;letter-spacing:1px}
-.collab img{height:26px}
-.scene{position:relative;aspect-ratio:1/1;max-width:600px;justify-self:end;width:100%}
-.scene svg.bg{position:absolute;inset:0;width:100%;height:100%}
-.scene .logo-float{position:absolute;left:50%;top:44%;width:52%;transform:translate(-50%,-50%);animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
-@keyframes bob{0%,100%{transform:translate(-50%,-50%) rotate(-2deg)}50%{transform:translate(-50%,-56%) rotate(2deg)}}
-.orbit-ring{transform-origin:50% 50%;animation:spin 40s linear infinite}
+/* HERO */
+.hero{position:relative;margin:22px auto 0;border-radius:16px;overflow:hidden;min-height:440px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;padding:44px 48px;background:radial-gradient(ellipse at 78% 40%,rgba(51,95,255,.35),transparent 60%),linear-gradient(135deg,#0d1224,#141a33 55%,#0e1120);color:#fff;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(120,150,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,255,.08) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to left,#000 10%,transparent 85%);mask-image:linear-gradient(to left,#000 10%,transparent 85%)}
+.hero .floor{position:absolute;left:-10%;right:-10%;bottom:-40px;height:200px;z-index:-1;perspective:340px;overflow:hidden}
+.hero .floor i{position:absolute;inset:0;transform:rotateX(64deg);transform-origin:50% 100%;background-image:linear-gradient(rgba(79,117,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(79,117,255,.5) 1px,transparent 1px);background-size:56px 56px;animation:floor 6s linear infinite;-webkit-mask-image:linear-gradient(to top,#000,transparent 85%);mask-image:linear-gradient(to top,#000,transparent 85%)}
+@keyframes floor{to{background-position:0 56px}}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;padding:6px 12px 6px 6px;border-radius:30px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.badge img{height:22px}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);margin:16px 0 14px}
+.hero p{color:#c9cfe6;max-width:520px;font-size:1.02rem}
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.hero .btn.sec{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+.live{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.live div{display:flex;flex-direction:column}
+.live b{font-size:1.5rem;font-weight:800}
+.live span{font-size:.8rem;color:#aab3d1;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,176,111,.25)}
+.dot.g{background:#8b93a8;box-shadow:none}
+.hero-art{position:relative;justify-self:center;width:min(380px,100%);aspect-ratio:1}
+.hero-art .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(120,150,255,.35)}
+.hero-art .ring.r2{inset:9%;border-style:dashed;animation:spin 40s linear infinite}
+.hero-art .ring.r3{inset:18%;border-color:rgba(255,255,255,.12)}
+.hero-art img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5));animation:bob 6s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.land{position:absolute;left:-25%;right:-25%;bottom:0;height:230px;z-index:2;perspective:380px;overflow:hidden;pointer-events:none}
-.land .floor{position:absolute;left:0;right:0;bottom:0;height:460px;transform:rotateX(64deg);transform-origin:50% 100%;background-image:linear-gradient(rgba(56,225,255,.55) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(56,225,255,.55) 1.5px,transparent 1.5px);background-size:64px 64px;animation:floor 5s linear infinite;-webkit-mask-image:linear-gradient(to top,#000 15%,transparent 90%);mask-image:linear-gradient(to top,#000 15%,transparent 90%)}
-@keyframes floor{to{background-position:0 64px}}
-.land::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(56,225,255,.9),transparent);box-shadow:0 0 24px 6px rgba(56,225,255,.35)}
+@keyframes bob{50%{transform:translateY(-10px)}}
 
-/* ===== RIBBON ===== */
-.ribbon{background:var(--ribbon);border-top:3px solid rgba(255,255,255,.08);border-bottom:3px solid rgba(0,0,0,.2);overflow:hidden;padding:16px 0;position:relative;z-index:4}
-.track{display:flex;gap:46px;width:max-content;animation:marq 30s linear infinite}
-.track span{font-family:'Lilita One';letter-spacing:5px;font-size:1.05rem;color:#fff;white-space:nowrap;display:flex;align-items:center;gap:46px}
-.track span::after{content:"🚀";font-size:1rem;letter-spacing:0}
-.track span:nth-child(3n)::after{content:"✦";color:var(--orange)}
-.track span:nth-child(3n+1)::after{content:"🪐"}
-@keyframes marq{to{transform:translateX(-50%)}}
+/* SECTIONS */
+section{padding:46px 0 10px}
+.row-h{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.row-h h2{font-size:1.45rem;display:flex;align-items:center;gap:10px}
+.row-h a.more{font-weight:700;font-size:.88rem;color:var(--muted)}
+.row-h a.more:hover{color:var(--text)}
+.sub{color:var(--muted);font-size:.92rem;margin:-8px 0 18px;max-width:640px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--s2);color:var(--muted)}
+.chip.g{background:rgba(0,176,111,.15);color:var(--green)}
+.chip.b{background:rgba(51,95,255,.15);color:var(--blue2)}
+.chip.y{background:rgba(247,181,0,.15);color:var(--gold)}
+.chip.r{background:rgba(226,35,26,.15);color:#ff5a52}
+.scroller{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.scroller>*{scroll-snap-align:start}
 
-/* ===== SECTIONS ===== */
-section{padding:100px 0;position:relative}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:38px}
-.sh h2{font-size:clamp(1.9rem,4vw,2.8rem)}
-.sh h2::after{content:"";display:block;width:46px;height:5px;border-radius:5px;background:var(--orange);margin-top:12px}
-.sh p{color:var(--muted);max-width:520px;margin-top:10px}
-.grid{display:grid;gap:22px}
-.g3{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-.g4{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.card{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);transition:.3s;position:relative}
-.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(0,0,0,.25)}
-.card .body{padding:20px 22px 22px}
-.card h3{font-size:1.6rem;margin-bottom:8px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.tg{font-size:.68rem;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;background:var(--bg);color:var(--muted);padding:4px 10px;border-radius:20px}
-.tg.or{background:var(--orange);color:var(--ink)}
-.tg.vi{background:var(--violet);color:#fff}
-.tg.gr{background:#3fbf7f;color:#08261a}
-.card p{color:var(--muted);font-size:.95rem}
-.thumb{height:190px;position:relative;overflow:hidden;background:#3a3a8a}
-.thumb svg,.thumb img{width:100%;height:100%;object-fit:cover}
-.thumb .tg{position:absolute;top:12px;left:12px}
-.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-.arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:1.05rem;transition:.2s;border:none;color:var(--text);cursor:pointer}
-.card:hover .arrow{background:var(--orange);color:var(--ink)}
-
-/* ===== ORBITS ===== */
-.orbits{display:grid;grid-template-columns:420px 1fr;gap:50px;align-items:center}
-.orb-wrap{position:relative;width:100%;aspect-ratio:1/1;max-width:400px}
-.orb-wrap .path{position:absolute;inset:14%;border:2px dashed var(--line);border-radius:50%}
-.orb-planet{position:absolute;left:50%;top:50%;width:34%;transform:translate(-50%,-50%)}
-.orb-node{position:absolute;width:66px;height:66px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translate(-50%,-50%);cursor:pointer;transition:.3s;color:var(--text);font-family:inherit}
-.orb-node b{font-family:'Lilita One';font-size:1.3rem;line-height:1}
-.orb-node small{font-size:.55rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.orb-node.on{width:86px;height:86px;background:var(--orange);border-color:var(--orange);color:var(--ink);box-shadow:0 0 0 8px rgba(244,162,89,.2)}
-.orb-panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px 38px;min-height:240px}
-.orb-panel h3{font-size:2.3rem;margin-bottom:16px}
-.orb-panel p{color:var(--muted);font-size:1.08rem}
-.orb-panel .meta{margin-top:18px;color:var(--orange);font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase}
-
-/* ===== ABOUT ===== */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.about-art{position:relative;background:radial-gradient(circle at 50% 45%,var(--violet2),var(--hero1) 60%,transparent 72%);aspect-ratio:1/1;display:grid;place-items:center}
-.about-art .duo{display:flex;align-items:center;gap:18px;width:86%}
-.about-art .duo img{flex:1;min-width:0;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
-.about-art .x{font-family:'Lilita One';font-size:2.6rem;color:var(--orange)}
-.about-box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:40px}
-.about-box h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:18px}
-.about-box p{color:var(--muted);margin-bottom:14px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-.fact{background:var(--bg);border-radius:14px;padding:14px;text-align:center}
-.fact b{display:block;font-family:'Lilita One';font-size:1.8rem;color:var(--orange)}
-.fact span{font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:1px}
-
-/* ===== EVENT ===== */
-.next{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;background:linear-gradient(120deg,#1d4ed8,#0c1b3d);border-radius:24px;padding:36px 40px;color:#fff;margin-bottom:26px;position:relative;overflow:hidden}
-.next::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--orange);opacity:.9;box-shadow:inset -24px -18px 0 rgba(0,0,0,.15)}
-.next h3{font-size:2.2rem;margin:10px 0 6px}
-.next p{color:#dcdcff}
-.cd{display:flex;gap:10px;position:relative;z-index:1;justify-content:flex-end}
-.cd div{background:rgba(20,20,40,.55);border-radius:14px;padding:12px 8px;min-width:74px;text-align:center}
-.cd b{display:block;font-family:'Lilita One';font-size:2rem;line-height:1.1}
-.cd span{font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:#cfcfff}
-.ev{display:flex;gap:16px;padding:22px}
-.cal{flex:none;align-self:flex-start;width:64px;border-radius:14px;overflow:hidden;text-align:center;background:var(--bg)}
-.cal b{display:block;background:var(--orange);color:var(--ink);font-size:.72rem;font-weight:700;letter-spacing:1px;padding:3px 0}
-.cal span{display:block;font-family:'Lilita One';font-size:1.7rem;padding:4px 0}
-.ev h3{font-size:1.3rem;margin-bottom:6px}
+/* EVENT */
+.feat{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:0}
+.feat .poster{position:relative;background:#000;cursor:zoom-in}
+.feat .poster img{width:100%;height:100%;object-fit:cover}
+.feat .info{padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.feat h3{font-size:1.7rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fact{background:var(--s2);border-radius:8px;padding:12px 14px}
+.fact small{display:block;font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.fact b{font-size:.98rem}
+.cd{display:flex;gap:8px}
+.cd div{flex:1;background:var(--s2);border-radius:8px;padding:10px 6px;text-align:center}
+.cd b{display:block;font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+.cd span{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase}
+.note{font-size:.86rem;color:var(--soft);background:rgba(247,181,0,.1);border:1px solid rgba(247,181,0,.3);border-radius:8px;padding:10px 12px}
+.ev-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:14px}
+.ev{display:flex;gap:14px;padding:14px}
+.cal{flex:none;width:56px;border-radius:8px;overflow:hidden;text-align:center;background:var(--s2);align-self:flex-start}
+.cal b{display:block;background:var(--red);color:#fff;font-size:.68rem;font-weight:800;padding:2px 0}
+.cal span{display:block;font-size:1.35rem;font-weight:800;padding:2px 0 4px}
+.ev h3{font-size:1rem;margin-bottom:4px}
+.ev p{font-size:.86rem;color:var(--muted)}
 .past{opacity:.55}
 
-/* ===== NEWS ===== */
-.news .date{font-size:.78rem;color:var(--muted);font-family:'JetBrains Mono'}
-.news h3{font-size:1.3rem;margin:8px 0}
+/* GAME TILES */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.tile{display:block;cursor:pointer}
+.tile .th{position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:var(--s2);border:1px solid var(--line)}
+.tile .th svg,.tile .th img.cover{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.tile .th img.logo{position:absolute;inset:18%;width:64%;height:64%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.tile:hover .th svg,.tile:hover .th img.cover{transform:scale(1.05)}
+.tile .th .chip{position:absolute;top:8px;left:8px}
+.tile h3{font-size:.98rem;margin:9px 0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .meta{display:flex;gap:10px;font-size:.78rem;color:var(--muted);font-weight:600}
+.tile .play-ov{position:absolute;inset:auto 8px 8px 8px;opacity:0;transform:translateY(6px);transition:.2s}
+.tile:hover .play-ov{opacity:1;transform:none}
 
-/* ===== SCRIPT ===== */
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
-.search{flex:1;min-width:230px;background:var(--card);border:2px solid var(--line);border-radius:30px;padding:11px 18px;color:var(--text);font-size:.95rem;font-family:inherit}
-.search:focus{outline:none;border-color:var(--orange)}
-.filter{padding:9px 16px;border-radius:30px;border:2px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-weight:600;font-family:inherit;font-size:.85rem}
-.filter.on{background:var(--violet);border-color:var(--violet);color:#fff}
-.code-ic{width:46px;height:46px;border-radius:12px;background:var(--violet);display:grid;place-items:center;font-size:1.3rem;margin-bottom:14px}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px;border:2px dashed var(--line);border-radius:18px}
+/* NEWS */
+.news{padding:16px}
+.news .date{font-size:.76rem;color:var(--muted);margin:8px 0 4px}
+.news h3{font-size:1rem;margin-bottom:4px}
+.news p{font-size:.88rem;color:var(--muted)}
 
-.modal{position:fixed;inset:0;background:rgba(10,10,30,.75);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+/* SCRIPT */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--s1);color:var(--muted);font-weight:700;font-size:.84rem;cursor:pointer}
+.tab.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.sinput{flex:1;min-width:220px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--s1);color:var(--text);padding:0 12px;font:inherit;font-size:16px}
+.sinput:focus{outline:2px solid var(--blue);outline-offset:-1px}
+.slist{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px}
+.srow .ic{width:44px;height:44px;border-radius:8px;background:var(--s2);display:grid;place-items:center;font-family:'JetBrains Mono';font-weight:700;color:var(--blue2);font-size:.8rem}
+.srow h3{font-size:.96rem}
+.srow p{font-size:.84rem;color:var(--muted)}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r)}
+
+/* SHOP */
+.warn{display:flex;gap:12px;padding:14px 16px;margin-bottom:14px;border-color:rgba(247,181,0,.35)}
+.warn b{display:block;margin-bottom:4px}
+.warn ul{margin-left:18px;font-size:.86rem;color:var(--muted)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{display:flex;flex-direction:column}
+.item .pic{aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(135deg,var(--s2),var(--s1));font-size:2.2rem;font-weight:800;color:var(--blue2);border-bottom:1px solid var(--line)}
+.item .bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h3{font-size:.98rem}
+.item p{font-size:.84rem;color:var(--muted);flex:1}
+.price{font-weight:800;font-size:1.05rem}
+
+/* TEAM */
+.friends{display:grid;grid-auto-flow:column;grid-auto-columns:104px;gap:14px;overflow-x:auto;padding-bottom:6px}
+.fr{text-align:center}
+.ava{width:92px;height:92px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.8rem;background:var(--s2);border:3px solid var(--line);position:relative}
+.ava::after{content:"";position:absolute;right:4px;bottom:4px;width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
+.fr b{display:block;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr span{font-size:.74rem;color:var(--muted);font-weight:600}
+
+/* JOIN */
+.join{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.jc{display:flex;align-items:center;gap:14px;padding:16px;transition:.15s}
+.jc:hover{border-color:var(--muted)}
+.jc .lg{flex:none;width:48px;height:48px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.jc h3{font-size:.98rem}
+.jc p{font-size:.84rem;color:var(--muted)}
+.jc .go{margin-left:auto;color:var(--muted);font-weight:800}
+
+footer{margin-top:60px;border-top:1px solid var(--line);padding:30px 0 40px;background:var(--bg2)}
+.fgrid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.flogos{display:flex;align-items:center;gap:14px}
+.flogos img{height:52px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;font-weight:700;font-size:.9rem;color:var(--muted)}
+.fnav a:hover{color:var(--text)}
+.copy{margin-top:20px;font-size:.8rem;color:var(--muted)}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
-.mbox{width:min(820px,100%);max-height:88vh;display:flex;flex-direction:column;background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
-.mtop,.mbot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px}
-.mtop{border-bottom:1px solid var(--line)} .mtop h3{font-size:1.4rem}
-.mbot{border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);flex-wrap:wrap}
-.close{background:var(--bg);border:none;width:36px;height:36px;border-radius:50%;color:var(--text);font-size:1.3rem;cursor:pointer}
-pre{margin:0;padding:22px;overflow:auto;background:#0c0c1e;color:#d6d6ff;font-family:'JetBrains Mono',monospace;font-size:.84rem;line-height:1.6;flex:1}
-
-/* ===== TRADE ===== */
-.warn{display:flex;gap:16px;background:color-mix(in srgb,var(--orange) 12%,var(--card));border:2px solid var(--orange);border-radius:18px;padding:20px 24px;margin-bottom:24px}
-.warn b{font-family:'Lilita One';font-size:1.15rem;letter-spacing:.5px}
-.warn ul{margin:6px 0 0 18px;color:var(--muted);font-size:.92rem}
-.price{font-family:'Lilita One';font-size:1.6rem;color:var(--orange);margin:12px 0 2px}
-.seller{font-size:.85rem;color:var(--muted)}
-
-/* ===== TEAM ===== */
-.staff{text-align:center;padding:26px 18px}
-.ava{width:90px;height:90px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-family:'Lilita One';font-size:2.2rem;color:#fff;border:4px solid}
-.staff h3{font-size:1.25rem}
-.role{font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
-.uid{font-family:'JetBrains Mono';font-size:.72rem;color:var(--muted);margin-top:6px}
-
-/* ===== JOIN ===== */
-.join-hero{background:linear-gradient(120deg,#0c1b3d,#1d4ed8);border-radius:28px;padding:50px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;color:#fff;margin-bottom:26px;position:relative;overflow:hidden}
-.join-hero h2{font-size:clamp(2rem,4.4vw,3.2rem)}
-.join-hero p{color:#dcdcff;margin-top:10px;max-width:540px}
-.join-hero img{width:180px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
-.jc{display:flex;gap:16px;align-items:center;padding:22px}
-.jc .ic{flex:none;width:56px;height:56px;border-radius:16px;background:var(--bg);display:grid;place-items:center;font-size:1.6rem}
-.jc h3{font-size:1.25rem}
-.jc p{font-size:.88rem}
-
-footer{background:var(--bg2);padding:50px 0 30px;border-top:1px solid var(--line)}
-.fgrid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
-.flogos{display:flex;align-items:center;gap:16px}
-.flogos img{height:64px}
-footer p{color:var(--muted);font-size:.85rem}
-.fnav{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
-.fnav a:hover{color:var(--orange)}
-.copy{text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
-
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);opacity:0;background:var(--orange);color:var(--ink);padding:10px 22px;border-radius:30px;font-weight:700;z-index:200;transition:.3s}
+.mbox{width:min(820px,100%);max-height:90vh;display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mtop,.mbot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px}
+.mtop{border-bottom:1px solid var(--line)}.mbot{border-top:1px solid var(--line);font-size:.86rem;color:var(--muted);flex-wrap:wrap}
+pre{margin:0;padding:18px;overflow:auto;background:#0b0c0f;color:#d8dbe2;font:13px/1.6 'JetBrains Mono',monospace;flex:1}
+.imgmodal img{max-height:90vh;max-width:100%;border-radius:10px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,100px);opacity:0;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:8px;font-weight:700;z-index:200;transition:.25s}
 .toast.show{transform:translate(-50%,0);opacity:1}
-.reveal{opacity:0;transform:translateY(30px);transition:.7s}
-.reveal.in{opacity:1;transform:none}
 
-@media(max-width:960px){
-  .hero-grid,.orbits,.about,.next,.join-hero{grid-template-columns:1fr}
-  .scene{justify-self:center;max-width:440px}
-  .hero-grid{padding:30px 0 120px;text-align:center}
-  .hero p{margin-left:auto;margin-right:auto}
-  .hero .btns{justify-content:center}
-  .orb-wrap{margin:0 auto}
-  .cd{justify-content:flex-start}
-  .join-hero img{display:none}
-}
-@media(max-width:860px){
-  .burger{display:block}
-  .menu{position:absolute;top:72px;left:5%;right:5%;flex-direction:column;align-items:stretch;background:var(--card);border-radius:18px;padding:12px;display:none;box-shadow:0 14px 30px rgba(0,0,0,.3)}
-  .menu.open{display:flex}
-  .menu a{color:var(--text)!important}
-  .right .pill.or{display:none}
-  .brand span{display:none}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:980px){.menu{display:none}.burger{display:grid}.menu.open{display:flex;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 4%}.search{display:none}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:30px 22px;text-align:left}.hero-art{width:220px;order:-1}.feat{grid-template-columns:1fr}.feat .poster{max-height:520px}}
+@media(max-width:520px){.brand span{display:none}.srow{grid-template-columns:40px minmax(0,1fr)}.srow .btn{grid-column:1/-1}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.credit{display:inline-flex;align-items:center;gap:10px;margin:18px 0 4px;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;text-decoration:none}.credit img{width:40px;height:40px;border-radius:8px;object-fit:cover}.credit small{display:block;font-size:11px;opacity:.65}.credit b{font-size:14px}
 </style>
 </head>
 <body>
 
-<header id="hdr">
+<header>
   <nav class="wrap nav">
-    <a href="#home" class="brand"><img src="logo-krc.png" alt="Logo KRC"><span id="brandName">KRC</span></a>
+    <a href="#home" class="brand"><img src="logo-krc.png" alt="Logo Kudus Roblox Community"><span>Kudus Roblox Community</span></a>
     <ul class="menu" id="menu">
-      <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#games">Map</a></li>
-      <li><a href="#tentang">Tentang</a></li>
       <li><a href="#event">Event</a></li>
+      <li><a href="#map">Map</a></li>
+      <li><a href="#info">Info</a></li>
       <li><a href="#script">Script</a></li>
-      <li><a href="#jualbeli">Jual Beli</a></li>
+      <li><a href="#pasar">Jual Beli</a></li>
       <li><a href="#tim">Tim</a></li>
+      <li><a href="#gabung">Gabung</a></li>
     </ul>
-    <div class="right">
-      <div class="toggle" id="themeToggle"><button data-t="light">☀ LIGHT</button><button data-t="dark" class="on">☾ DARK</button></div>
-      <a href="#gabung" class="pill or sm">Gabung →</a>
-      <button class="burger" id="burger" aria-label="Menu">☰</button>
-    </div>
+    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gsearch" placeholder="Cari map atau script" aria-label="Cari"></label>
+    <button class="icon-btn" id="themeBtn" aria-label="Ganti tema"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="icon-btn burger" id="burger" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </nav>
 </header>
 
-<!-- ================= HERO ================= -->
-<div class="hero" id="home">
-  <div class="stars" id="stars"></div>
-  <div class="wrap hero-grid">
+<main class="wrap" id="home">
+  <div class="hero">
     <div>
-      <div class="collab"><img src="logo-k3.png" alt="K3"> KRC × K3 COMMUNITY</div>
-      <h1 id="heroTitle">Komunitas Kecil.<br>Petualangan<br>Tanpa Batas.</h1>
-      <p id="heroLead">Kudus Roblox Community adalah rumah bagi pemain, builder, dan scripter Roblox. Main bareng, bikin map, dan berbagi ilmu.</p>
+      <span class="badge"><img src="logo-k3.png" alt="K3">KRC × K3 Community</span>
+      <h1>Main bareng, bikin map, dan berbagi ilmu Roblox.</h1>
+      <p>Kudus Roblox Community adalah rumah bagi pemain, builder, dan scripter Roblox di Kudus dan sekitarnya. Terbuka untuk semua umur.</p>
       <div class="btns">
-        <a href="#games" class="pill or">Lihat Map Kami →</a>
-        <a href="#tim" class="pill wh">Kenalan dengan Tim</a>
+        <a class="btn pri" id="heroDiscord" target="_blank" rel="noopener">Gabung Discord</a>
+        <a class="btn sec" href="#event">Lihat Event</a>
+      </div>
+      <div class="live">
+        <div><b id="mCount">–</b><span>Member Discord</span></div>
+        <div><b id="oCount">–</b><span><i class="dot"></i>Sedang online</span></div>
+        <div><b id="mapCount">–</b><span>Map komunitas</span></div>
       </div>
     </div>
-
-    <div class="scene">
-      <svg class="bg" viewBox="0 0 600 600" aria-hidden="true">
-        <defs>
-          <radialGradient id="core" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#38bdf8" stop-opacity=".45"/><stop offset=".6" stop-color="#1d4ed8" stop-opacity=".18"/><stop offset="1" stop-color="#0b1020" stop-opacity="0"/></radialGradient>
-        </defs>
-        <circle cx="300" cy="270" r="260" fill="url(#core)"/>
-        <g class="hud"><circle cx="300" cy="270" r="230" fill="none" stroke="#38e1ff" stroke-width="2" stroke-dasharray="60 18 6 18" opacity=".55"/></g>
-        <g class="hud rev"><circle cx="300" cy="270" r="195" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="3 9" opacity=".6"/><circle cx="495" cy="270" r="7" fill="#f4a259"/></g>
-        <g class="hud" style="animation-duration:20s"><path d="M300 60 A210 210 0 0 1 510 270" fill="none" stroke="#38e1ff" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M300 480 A210 210 0 0 1 90 270" fill="none" stroke="#f4a259" stroke-width="4" stroke-linecap="round" opacity=".7"/></g>
-        <polygon class="scan" points="300,95 452,182 452,358 300,445 148,358 148,182" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity=".5"/>
-        <g stroke="#38e1ff" stroke-width="2" opacity=".7"><path d="M40 70 h40 v14"/><path d="M560 70 h-40 v14"/><path d="M40 520 h40 v-14"/><path d="M560 520 h-40 v-14"/></g>
-        <ellipse cx="300" cy="500" rx="170" ry="26" fill="none" stroke="#38e1ff" stroke-width="2" opacity=".6"/>
-        <ellipse cx="300" cy="500" rx="120" ry="16" fill="#38e1ff" opacity=".12"/>
-      </svg>
-      <img class="logo-float" id="heroLogo" src="logo-krc.png" alt="Kudus Roblox Community">
-    </div>
+    <div class="hero-art"><i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i><img src="logo-krc.png" alt="Kudus Roblox Community"></div>
+    <div class="floor"><i></i></div>
   </div>
 
-  <!-- balok roblox & lantai grid -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <symbol id="cb" viewBox="0 0 100 100"><path d="M50 10 L90 32 L50 54 L10 32Z" fill="#7dd3fc"/><path d="M10 32 L50 54 L50 94 L10 72Z" fill="#2563eb"/><path d="M90 32 L50 54 L50 94 L90 72Z" fill="#1e3a8a"/><ellipse cx="50" cy="32" rx="12" ry="6" fill="#60a5fa"/><rect x="38" y="25" width="24" height="7" fill="#60a5fa"/><ellipse cx="50" cy="25" rx="12" ry="6" fill="#e0f2fe"/></symbol>
-    <symbol id="co" viewBox="0 0 100 100"><path d="M50 10 L90 32 L50 54 L10 32Z" fill="#ffd29c"/><path d="M10 32 L50 54 L50 94 L10 72Z" fill="#f4a259"/><path d="M90 32 L50 54 L50 94 L90 72Z" fill="#c2702f"/><ellipse cx="50" cy="32" rx="12" ry="6" fill="#f8b878"/><rect x="38" y="25" width="24" height="7" fill="#f8b878"/><ellipse cx="50" cy="25" rx="12" ry="6" fill="#fff1df"/></symbol>
-  </defs></svg>
-  <svg class="cube" style="left:4%;top:20%;--s:58px;--d:7s"><use href="#cb"/></svg>
-  <svg class="cube" style="left:40%;top:12%;--s:34px;--d:6s;--w:-2s"><use href="#co"/></svg>
-  <svg class="cube" style="left:8%;top:68%;--s:40px;--d:8s;--w:-3s"><use href="#co"/></svg>
-  <svg class="cube" style="right:5%;top:16%;--s:46px;--d:9s;--w:-1s"><use href="#cb"/></svg>
-  <svg class="cube" style="right:3%;top:62%;--s:64px;--d:7.5s;--w:-4s"><use href="#cb"/></svg>
-  <svg class="cube" style="left:46%;top:74%;--s:30px;--d:6.5s;--w:-2.5s"><use href="#cb"/></svg>
-  <div class="land"><div class="floor"></div></div>
-</div>
+  <section id="event">
+    <div class="row-h"><h2>Event Mendatang</h2><a class="more" href="#evList">Semua event →</a></div>
+    <div class="card feat" id="featEvent"></div>
+    <div class="ev-list" id="evList"></div>
+  </section>
 
-<div class="ribbon"><div class="track" id="track"></div></div>
+  <section id="map">
+    <div class="row-h"><h2>Map Komunitas</h2><a class="more" id="groupLink" target="_blank" rel="noopener">Grup Roblox →</a></div>
+    <div class="tiles" id="mapList"></div>
+  </section>
 
-<!-- ================= GAMES / MAP ================= -->
-<section id="games">
-  <div class="wrap">
-    <div class="sh reveal"><div><h2>Map dari Orbit Kami</h2><p>Semua map buatan komunitas. Klik kartunya untuk langsung main di Roblox.</p></div>
-      <a href="#gabung" class="pill or sm">Gabung Grup Roblox →</a></div>
-    <div class="grid g3" id="mapList"></div>
-  </div>
-</section>
+  <section id="info">
+    <div class="row-h"><h2>Pengumuman</h2></div>
+    <div class="scroller" id="newsList"></div>
+  </section>
 
-<!-- ================= ORBITS ================= -->
-<section id="proses" style="background:var(--bg2)">
-  <div class="wrap">
-    <div class="sh reveal"><div><h2>Setiap Map Melewati Lima Orbit</h2><p>Pilih orbit ⇆</p></div></div>
-    <div class="orbits reveal">
-      <div class="orb-wrap" id="orbWrap">
-        <div class="path"></div>
-        <svg class="orb-planet" viewBox="0 0 120 120"><ellipse cx="60" cy="64" rx="58" ry="14" fill="none" stroke="#e8e6ff" stroke-width="5" transform="rotate(-14 60 64)"/><circle cx="60" cy="60" r="34" fill="#7b7cf0"/><path d="M30 52 Q60 44 90 54" stroke="#5b5bd6" stroke-width="6" fill="none"/><path d="M28 68 Q60 60 92 70" stroke="#5b5bd6" stroke-width="4" fill="none"/><path d="M2 78 A58 14 0 0 0 118 50" fill="none" stroke="#e8e6ff" stroke-width="5" transform="rotate(-14 60 64)"/></svg>
-      </div>
-      <div class="orb-panel" id="orbPanel"></div>
-    </div>
-  </div>
-</section>
+  <section id="script">
+    <div class="row-h"><h2>Sharing Script</h2></div>
+    <p class="sub">Script Luau untuk Roblox Studio dari anggota komunitas. Pakai untuk map sendiri, bukan untuk exploit.</p>
+    <div class="toolbar"><input class="sinput" id="q" placeholder="Cari script, misalnya door atau leaderstats" aria-label="Cari script"><div class="tabs" id="katTabs"></div></div>
+    <div class="slist" id="scriptList"></div>
+  </section>
 
-<!-- ================= TENTANG ================= -->
-<section id="tentang">
-  <div class="wrap about">
-    <div class="about-art reveal"><div class="duo"><img src="logo-krc.png" alt="KRC"><span class="x">×</span><img src="logo-k3.png" alt="K3"></div></div>
-    <div class="about-box reveal">
-      <h2>Studio Kecil.<br>Semesta Besar.</h2>
-      <p id="aboutText1">Kudus Roblox Community lahir dari kumpulan pemain yang suka nongkrong dan bikin map bareng. Sekarang kami berkolaborasi dengan K3 untuk menghadirkan map, event, dan sistem yang lebih seru.</p>
-      <p id="aboutText2">Di sini semua orang boleh belajar: dari bikin obby pertama sampai menulis sistem donasi sendiri.</p>
-      <div class="facts" id="facts"></div>
-    </div>
-  </div>
-</section>
+  <section id="pasar">
+    <div class="row-h"><h2>Jual Beli</h2></div>
+    <div class="card warn"><div style="font-size:1.3rem">⚠</div><div><b>Aturan sebelum transaksi</b><ul id="rules"></ul></div></div>
+    <div class="toolbar"><div class="tabs" id="jenisTabs"></div></div>
+    <div class="shop" id="shopList"></div>
+  </section>
 
-<!-- ================= EVENT ================= -->
-<section id="event" style="background:var(--bg2)">
-  <div class="wrap">
-    <div class="sh reveal"><div><h2>Event & Pengumuman</h2><p>Hitung mundur ke event berikutnya. Jangan sampai ketinggalan!</p></div></div>
-    <div class="next reveal" id="nextEvent"></div>
-    <div class="grid g3" id="eventList"></div>
-    <h3 class="display reveal" style="font-size:1.6rem;margin:60px 0 20px">📢 Kabar Terbaru</h3>
-    <div class="grid g3" id="newsList"></div>
-  </div>
-</section>
+  <section id="tim">
+    <div class="row-h"><h2>Tim Komunitas <span class="chip" id="teamCount"></span></h2></div>
+    <div class="friends" id="staffList"></div>
+  </section>
 
-<!-- ================= SCRIPT ================= -->
-<section id="script">
-  <div class="wrap">
-    <div class="sh reveal"><div><h2>Sharing Script Map</h2><p>Script Luau untuk Roblox Studio dari anggota komunitas. Pakai untuk map sendiri, bukan untuk exploit.</p></div></div>
-    <div class="toolbar"><input class="search" id="q" placeholder="🔍 Cari script… (door, leaderstats, checkpoint)"><div id="katF" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
-    <div class="grid g3" id="scriptList"></div>
-  </div>
-</section>
-
-<!-- ================= JUAL BELI ================= -->
-<section id="jualbeli" style="background:var(--bg2)">
-  <div class="wrap">
-    <div class="sh reveal"><div><h2>Pasar Komunitas</h2><p>Robux, item, jasa build & script. Selalu lewat admin perantara (rekber).</p></div></div>
-    <div class="warn reveal"><div style="font-size:2rem">⚠️</div><div><b>Aturan wajib sebelum transaksi</b><ul id="rules"></ul></div></div>
-    <div class="toolbar" id="jenisF"></div>
-    <div class="grid g4" id="tradeList"></div>
-  </div>
-</section>
-
-<!-- ================= TIM ================= -->
-<section id="tim">
-  <div class="wrap">
-    <div class="sh reveal"><div><h2>Kenalan dengan Kru</h2><p>Orang-orang yang menjaga semesta komunitas tetap berputar.</p></div></div>
-    <div class="grid g4" id="staffList"></div>
-  </div>
-</section>
-
-<!-- ================= GABUNG ================= -->
-<section id="gabung" style="background:var(--bg2)">
-  <div class="wrap">
-    <div class="join-hero reveal">
-      <div><h2>Siap Meluncur<br>Bersama Kami?</h2><p>Gabung ke grup, ikut event, atau dukung komunitas lewat donasi. Nama donatur tampil di dalam game!</p></div>
-      <img src="logo-krc.png" alt="">
-    </div>
-    <div class="grid g3" id="joinList"></div>
-  </div>
-</section>
+  <section id="gabung">
+    <div class="row-h"><h2>Gabung &amp; Dukung</h2></div>
+    <div class="join" id="joinList"></div>
+  </section>
+</main>
 
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div class="flogos"><img src="logo-krc.png" alt="KRC"><img src="logo-k3.png" alt="K3" style="height:46px"></div>
-      <div class="fnav"><a href="#games">Map</a><a href="#event">Event</a><a href="#script">Script</a><a href="#jualbeli">Jual Beli</a><a href="#tim">Tim</a><a href="#gabung">Gabung</a></div>
+      <div class="flogos"><img src="logo-krc.png" alt="KRC"><img src="logo-k3.png" alt="K3" style="height:38px"></div>
+      <div class="fnav"><a href="#event">Event</a><a href="#map">Map</a><a href="#script">Script</a><a href="#pasar">Jual Beli</a><a href="#tim">Tim</a><a href="#gabung">Gabung</a></div>
     </div>
-    <div class="copy"><p id="footText"></p><p style="font-size:.75rem;margin-top:4px">Situs komunitas penggemar. Tidak berafiliasi dengan Roblox Corporation.</p></div>
+    <a class="credit" href="#" onclick="return false"><img src="logo-rf-anomali48.webp" alt="RF - Anomali48 Studio"><span><small>Creator / Pembuat web</small><b>RF - Anomali48 Studio</b></span></a>
+    <p class="copy">© 2026 Kudus Roblox Community × K3. Situs komunitas penggemar, tidak berafiliasi dengan Roblox Corporation.</p>
   </div>
 </footer>
 
-<div class="modal" id="modal"><div class="mbox">
-  <div class="mtop"><h3 id="mT"></h3><button class="close" id="mX">×</button></div>
+<div class="modal" id="codeModal"><div class="mbox">
+  <div class="mtop"><h3 id="mT"></h3><button class="icon-btn" id="mX" aria-label="Tutup">✕</button></div>
   <pre><code id="mC"></code></pre>
-  <div class="mbot"><span id="mI"></span><button class="pill or sm" id="mCopy">📋 Salin Script</button></div>
+  <div class="mbot"><span id="mI"></span><button class="btn pri sm" id="mCopy">Salin script</button></div>
 </div></div>
-<div class="toast" id="toast">Script tersalin! 🚀</div>
+<div class="modal imgmodal" id="imgModal"><img id="imgBig" alt=""></div>
+<div class="toast" id="toast">Tersalin</div>
 
 <script>
 /* =========================================================
-   ✏️  EDIT SEMUA ISI WEB DI SINI
+   EDIT ISI WEB DI SINI
    ========================================================= */
 const DATA = {
   nama: "Kudus Roblox Community",
-  singkatan: "KRC",
-  footer: "© 2026 Kudus Roblox Community × K3 · Dibuat oleh komunitas, untuk komunitas.",
-  pita: ["MAIN", "IMAJINASI", "EKSPLORASI", "BUILD", "SCRIPT", "NONGKRONG", "EVENT"],
+  discordInvite: "b4ggN3sw7X",          // kode undangan Discord (untuk link & statistik member)
+  grupRoblox: "",                        // isi link grup Roblox jika ada
 
-  fakta: [ { angka:"1.2K", label:"Anggota" }, { angka:"5", label:"Map" }, { angka:"12", label:"Event/Th" } ],
+  link: {
+    discord: "https://discord.gg/b4ggN3sw7X",
+    saweria: "https://saweria.co/kudusrobloxcommunity",
+    tiktok: "https://www.tiktok.com/@kudusrobloxcommunity",
+    tiktokGrup: "https://tiktok.me/group/ZSGsbvvmm/"
+  },
 
-  // placeId = angka di link roblox.com/games/ANGKA
-  // gambar = kosongkan "" untuk ilustrasi otomatis, atau isi "assets/nama-file.jpg"
-  map: [
-    { nama:"Derelict", tag:["Hangout","Musik","Horor"], isi:"Gedung terbengkalai yang jadi tempat nongkrong. Ada musik, shop, dan donasi.", placeId:"", gambar:"", tema:0, status:"Aktif" },
-    { nama:"Tower Ray", tag:["Obby","Anak-anak","Candy"], isi:"Obby Negeri Permen, mudah sampai sedang. Cocok untuk semua umur.", placeId:"", gambar:"", tema:1, status:"Aktif" },
-    { nama:"Jeku V2", tag:["Mountain","Sakura"], isi:"Mendaki gunung dengan suasana sakura Jepang.", placeId:"", gambar:"", tema:2, status:"Aktif" },
-    { nama:"Starlight SL v2", tag:["Hangout","Santai"], isi:"Nongkrong di bawah langit penuh bintang.", placeId:"", gambar:"", tema:3, status:"Perbaikan" },
-    { nama:"Mencuri Sepeda", tag:["Simulator","Koleksi"], isi:"Kumpulkan sepeda dari tier rendah sampai tier tertinggi.", placeId:"", gambar:"", tema:4, status:"Segera" },
-    { nama:"Guitar Hero RE", tag:["Rhythm","Musik"], isi:"Game ritme 5 jalur. Tekan nada tepat waktu!", placeId:"", gambar:"", tema:5, status:"Segera" }
-  ],
+  // Event utama (tampil besar dengan poster). Tanggal: "YYYY-MM-DDTHH:MM" (WIB)
+  eventUtama: {
+    judul: "BBQ Akhir Tahun K3 2026",
+    tagline: "Kenal lebih dekat, bukan cuma username.",
+    poster: "poster-bbq-2026.webp",
+    tanggal: "2026-12-24T19:00",
+    jam: "19:00 WIB – selesai",
+    lokasi: "Kedai Bougenvill",
+    alamat: "Wergu Wetan, Kec. Kota Kudus, Kabupaten Kudus",
+    catatan: "Boleh mengajak teman dan saudara dari luar komunitas K3/KRC. Event ini terbuka untuk umum."
+  },
 
-  orbit: [
-    { kode:"Sketch", judul:"Sketsa", isi:"Ide map dicoret-coret dulu di kertas atau Discord. Yang bikin semua orang bilang \"wah seru!\" itu yang kami pilih.", meta:"1–2 minggu · masih boleh berubah" },
-    { kode:"Build", judul:"Bangun", isi:"Builder mulai menyusun map di Roblox Studio: bangunan, lighting, dan suasana.", meta:"2–4 minggu · bentuk mulai terlihat" },
-    { kode:"Script", judul:"Script", isi:"Scripter memasang sistem: musik, donasi, level, aura, dan UI.", meta:"2–3 minggu · semua mulai hidup" },
-    { kode:"Test", judul:"Uji Coba", isi:"Anggota diajak main duluan untuk cari bug dan memberi saran.", meta:"1 minggu · laporkan bug di Discord" },
-    { kode:"Rilis", judul:"Rilis", isi:"Map dibuka untuk umum lewat event opening bersama seluruh komunitas!", meta:"Hari H · datang ramai-ramai" }
-  ],
-
-  // tanggal format "YYYY-MM-DDTHH:MM" (WIB)
   event: [
-    { tanggal:"2026-12-27T19:30", judul:"Malam Konser", isi:"DJ live dan request lagu bareng di map hangout.", lokasi:"Derelict", hadiah:"Title khusus" },
-    { tanggal:"2027-01-01T00:00", judul:"Tahun Baru 2027", isi:"Hitung mundur bareng, kembang api, dan giveaway.", lokasi:"Semua map", hadiah:"Giveaway" },
-    { tanggal:"2027-01-10T20:00", judul:"Lomba Build Mini", isi:"Bangun ruangan bertema luar angkasa dalam 60 menit.", lokasi:"Server Private", hadiah:"Aura eksklusif" },
-    { tanggal:"2026-12-19T19:00", judul:"Opening Derelict", isi:"Pembukaan resmi map Derelict bersama seluruh staf.", lokasi:"Derelict", hadiah:"Badge Opening" }
+    { tanggal:"2026-12-24T19:00", judul:"BBQ Akhir Tahun K3 2026", isi:"Kumpul bareng di Kedai Bougenvill, Kudus. Terbuka untuk umum.", lokasi:"Kedai Bougenvill" },
+    { tanggal:"2026-12-19T19:00", judul:"Opening Map Derelict", isi:"Pembukaan resmi map Derelict bersama seluruh staf.", lokasi:"Roblox" }
   ],
 
   pengumuman: [
-    { tanggal:"2026-12-21", judul:"Web resmi KRC rilis!", isi:"Semua info resmi sekarang ada di sini. Simpan link-nya ya.", label:"Info" },
-    { tanggal:"2026-12-18", judul:"Sistem musik baru", isi:"Panel musik di Derelict diperbarui, sekarang bisa request lagu.", label:"Update" },
-    { tanggal:"2026-12-15", judul:"Aturan komunitas", isi:"Dilarang toxic, spam, dan promosi exploit. Pelanggaran berat = ban grup.", label:"Aturan" }
+    { tanggal:"2026-12-21", label:"Event", judul:"BBQ Akhir Tahun K3 2026", isi:"Kamis, 24 Desember 2026 pukul 19:00 WIB di Kedai Bougenvill. Ajak teman dan saudara!" },
+    { tanggal:"2026-12-21", label:"Info", judul:"Web resmi KRC rilis", isi:"Semua info resmi komunitas sekarang ada di sini. Simpan link-nya ya." },
+    { tanggal:"2026-12-15", label:"Aturan", judul:"Aturan komunitas", isi:"Dilarang toxic, spam, dan promosi exploit. Pelanggaran berat bisa dikeluarkan dari grup." }
+  ],
+
+  // placeId = angka di link roblox.com/games/ANGKA
+  // gambar = foto/logo sebagai sampul; logo = logo kecil di atas ilustrasi
+  map: [
+    { nama:"K3 Derelict", tag:"Hangout · Musik", placeId:"", gambar:"", logo:"logo-k3.png", tema:0, status:"Aktif" },
+    { nama:"Starlight SL v2", tag:"Hangout · Santai", placeId:"", gambar:"logo-starlight.jpg", logo:"", tema:3, status:"Perbaikan" },
+    { nama:"Tower Ray", tag:"Obby · Semua umur", placeId:"", gambar:"", logo:"", tema:1, status:"Aktif" },
+    { nama:"Jeku V2", tag:"Mountain · Sakura", placeId:"", gambar:"", logo:"", tema:2, status:"Aktif" },
+    { nama:"Mencuri Sepeda", tag:"Simulator", placeId:"", gambar:"", logo:"", tema:4, status:"Segera" },
+    { nama:"Guitar Hero RE", tag:"Rhythm · Musik", placeId:"", gambar:"", logo:"", tema:5, status:"Segera" }
   ],
 
   script: [
@@ -553,7 +434,7 @@ local label = Instance.new("TextLabel")
 label.Size = UDim2.fromScale(1, 0.15)
 label.Position = UDim2.fromScale(0, 0.4)
 label.BackgroundTransparency = 1
-label.Font = Enum.Font.FredokaOne
+label.Font = Enum.Font.GothamBold
 label.TextScaled = true
 label.TextColor3 = Color3.fromRGB(255, 255, 255)
 label.Text = "Selamat datang di KRC, " .. player.DisplayName
@@ -565,210 +446,156 @@ TweenService:Create(label, TweenInfo.new(1.5), {TextTransparency = 1}):Play()` }
 
   aturan: [
     "Wajib lewat admin perantara (rekber) resmi yang tercantum di bagian Tim.",
-    "Admin tidak pernah meminta password, kode 2FA, atau cookie akun. Siapa pun yang minta = penipu.",
-    "Jual beli Robux di luar fitur resmi Roblox bisa melanggar aturan Roblox dan berisiko akun di-ban. Utamakan Gamepass / Group Payout.",
-    "Simpan bukti transfer & chat. Laporkan penipuan ke admin dengan bukti."
+    "Admin tidak pernah meminta password, kode 2FA, atau cookie akun. Siapa pun yang meminta = penipu.",
+    "Jual beli Robux di luar fitur resmi Roblox bisa melanggar aturan Roblox dan berisiko akun di-ban. Utamakan Gamepass atau Group Payout.",
+    "Simpan bukti transfer dan chat. Laporkan penipuan ke admin dengan bukti."
   ],
 
-  // jenis: Robux | Item | Jasa
+  // jenis: Robux | Item | Jasa  — hubungi lewat Discord
   jualBeli: [
-    { judul:"Robux via Gamepass", jenis:"Robux", harga:"Rp 1.300/10 R$", penjual:"Admin Resmi", wa:"6280000000000", isi:"Lewat Gamepass, resmi. Masuk setelah masa tunggu Roblox." },
-    { judul:"Jasa Build Map", jenis:"Jasa", harga:"Mulai Rp 75rb", penjual:"Builder KRC", wa:"6280000000000", isi:"Gedung, obby, atau hangout lengkap dengan lighting." },
-    { judul:"Jasa Script Donasi", jenis:"Jasa", harga:"Mulai Rp 50rb", penjual:"Scripter KRC", wa:"6280000000000", isi:"Sistem donate Robux/Saweria + notif & efek." },
-    { judul:"Paket UI Space", jenis:"Item", harga:"Rp 25rb", penjual:"Designer KRC", wa:"6280000000000", isi:"Satu set UI menu tema luar angkasa siap pakai." }
+    { judul:"Robux via Gamepass", jenis:"Robux", harga:"Tanya admin", penjual:"Admin resmi", ikon:"R$", isi:"Lewat Gamepass, cara resmi. Robux masuk setelah masa tunggu Roblox." },
+    { judul:"Jasa Build Map", jenis:"Jasa", harga:"Tanya admin", penjual:"Builder KRC", ikon:"▦", isi:"Gedung, obby, atau hangout lengkap dengan lighting." },
+    { judul:"Jasa Script Sistem", jenis:"Jasa", harga:"Tanya admin", penjual:"Scripter KRC", ikon:"{ }", isi:"Sistem donasi Robux/Saweria, level, aura, dan UI." },
+    { judul:"Paket UI Game", jenis:"Item", harga:"Tanya admin", penjual:"Designer KRC", ikon:"◧", isi:"Satu set UI menu siap pakai untuk map kamu." }
   ],
 
-  // warna: oranye | ungu | hijau | abu
+  // warna titik status: biru | hijau | emas | abu
   tim: [
-    { nama:"M4sRay", peran:"Founder", userId:"8875879088", warna:"oranye" },
-    { nama:"Nama Staf", peran:"Co-Founder", userId:"", warna:"oranye" },
-    { nama:"Nama Staf", peran:"Developer", userId:"", warna:"ungu" },
-    { nama:"Nama Staf", peran:"Admin / Rekber", userId:"", warna:"hijau" },
+    { nama:"M4sRay", peran:"Founder", userId:"8875879088", warna:"emas" },
+    { nama:"Nama Staf", peran:"Co-Founder", userId:"", warna:"emas" },
+    { nama:"Nama Staf", peran:"Developer", userId:"", warna:"biru" },
     { nama:"Nama Staf", peran:"Admin", userId:"", warna:"hijau" },
-    { nama:"Nama Staf", peran:"Builder", userId:"", warna:"ungu" },
-    { nama:"Nama Staf", peran:"Scripter", userId:"", warna:"ungu" },
+    { nama:"Nama Staf", peran:"Admin", userId:"", warna:"hijau" },
     { nama:"Nama Staf", peran:"Moderator", userId:"", warna:"abu" }
-  ],
-
-  gabung: [
-    { ikon:"💬", nama:"Discord", isi:"Ngobrol, info event, sharing script.", link:"https://discord.gg/", tombol:"Join Discord" },
-    { ikon:"🟢", nama:"WhatsApp", isi:"Grup WA untuk info cepat.", link:"https://chat.whatsapp.com/", tombol:"Masuk Grup" },
-    { ikon:"🎮", nama:"Grup Roblox", isi:"Dapat rank & akses map khusus member.", link:"https://www.roblox.com/communities/", tombol:"Join Grup" },
-    { ikon:"🎵", nama:"TikTok", isi:"Cuplikan event & update map.", link:"https://www.tiktok.com/", tombol:"Follow" },
-    { ikon:"❤️", nama:"Donasi Saweria", isi:"Dukung server & pengembangan map.", link:"https://saweria.co/", tombol:"Donasi", utama:true },
-    { ikon:"▶️", nama:"YouTube", isi:"Tutorial & dokumentasi event.", link:"https://www.youtube.com/", tombol:"Subscribe" }
   ]
 };
 /* ===================== akhir bagian edit ===================== */
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BLN=["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"];
+const wib=s=>new Date((s.length<=10?s+"T00:00":s)+":00+07:00");
+const tgl=d=>d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Jakarta"});
+const L=DATA.link;
 
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const BLN = ["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"];
-const wib = s => new Date((s.length<=10?s+"T00:00":s)+":00+07:00");
-const tgl = d => d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Jakarta"});
-const jam = d => d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"})+" WIB";
+/* tema */
+const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem("krc-theme",t)}catch{}};
+try{const t=localStorage.getItem("krc-theme");if(t)setTheme(t)}catch{}
+$("#themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+$("#burger").onclick=()=>$("#menu").classList.toggle("open");
+document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>$("#menu").classList.remove("open"));
 
-document.title = DATA.nama;
-$("#brandName").textContent = DATA.singkatan;
-$("#footText").textContent = DATA.footer;
+/* hero */
+$("#heroDiscord").href=L.discord;
+$("#mapCount").textContent=DATA.map.length;
+const fmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace(".",",")+"rb":String(n);
+fetch(`https://discord.com/api/v10/invites/${DATA.discordInvite}?with_counts=true`)
+  .then(r=>r.ok?r.json():Promise.reject(r.status))
+  .then(d=>{
+    if(d.approximate_member_count!=null){$("#mCount").textContent=fmt(d.approximate_member_count);$("#mCount2")&&($("#mCount2").textContent=fmt(d.approximate_member_count));}
+    if(d.approximate_presence_count!=null){$("#oCount").textContent=fmt(d.approximate_presence_count);}
+  }).catch(()=>{$("#oCount").parentElement.querySelector(".dot").classList.add("g")});
 
-/* tema terang/gelap */
-const setTheme = t => {
-  document.documentElement.dataset.theme = t;
-  document.querySelectorAll("#themeToggle button").forEach(b => b.classList.toggle("on", b.dataset.t===t));
-  try{ localStorage.setItem("krc-theme", t) }catch{}
-};
-try{ const s = localStorage.getItem("krc-theme"); if(s) setTheme(s) }catch{}
-$("#themeToggle").addEventListener("click", e => { const b=e.target.closest("button"); if(b) setTheme(b.dataset.t) });
+/* event utama */
+const E=DATA.eventUtama, ed=wib(E.tanggal);
+$("#featEvent").innerHTML=`
+  <div class="poster" id="posterBox"><img src="${esc(E.poster)}" alt="Poster ${esc(E.judul)}" loading="lazy"></div>
+  <div class="info">
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip r">Event komunitas</span><span class="chip g">Terbuka untuk umum</span></div>
+    <h3>${esc(E.judul)}</h3>
+    <p style="color:var(--muted);margin-top:-6px">${esc(E.tagline)}</p>
+    <div class="facts">
+      <div class="fact"><small>Tanggal</small><b>${tgl(ed)}</b></div>
+      <div class="fact"><small>Waktu</small><b>${esc(E.jam)}</b></div>
+      <div class="fact"><small>Lokasi</small><b>${esc(E.lokasi)}</b><div style="font-size:.8rem;color:var(--muted)">${esc(E.alamat)}</div></div>
+    </div>
+    <div class="cd" id="cd"><div><b id="cD">0</b><span>Hari</span></div><div><b id="cH">0</b><span>Jam</span></div><div><b id="cM">0</b><span>Menit</span></div><div><b id="cS">0</b><span>Detik</span></div></div>
+    <div class="note">${esc(E.catatan)}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn pri" href="${esc(L.discord)}" target="_blank" rel="noopener">Daftar via chat admin Discord</a>
+      <a class="btn sec" href="${esc(L.tiktok)}" target="_blank" rel="noopener">DM TikTok KRC</a>
+      <a class="btn sec" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(E.lokasi+' '+E.alamat)}" target="_blank" rel="noopener">Buka di Maps</a>
+    </div>
+  </div>`;
+const tick=()=>{let t=Math.max(0,ed-new Date())/1000;const p=n=>String(Math.floor(n)).padStart(2,"0");
+  if(t<=0){$("#cd").innerHTML='<div><b>Sedang berlangsung / selesai</b></div>';clearInterval(ti);return}
+  $("#cD").textContent=Math.floor(t/86400);t%=86400;$("#cH").textContent=p(t/3600);t%=3600;$("#cM").textContent=p(t/60);$("#cS").textContent=p(t%60)};
+const ti=setInterval(tick,1000);tick();
+$("#posterBox").onclick=()=>{$("#imgBig").src=E.poster;$("#imgModal").classList.add("open")};
+$("#imgModal").onclick=()=>$("#imgModal").classList.remove("open");
 
-/* bintang */
-const st = $("#stars");
-for(let i=0;i<70;i++){
-  const s=document.createElement("i"); s.className="star";
-  const z=Math.random()*2.4+1;
-  Object.assign(s.style,{left:Math.random()*100+"%",top:Math.random()*75+"%",width:z+"px",height:z+"px",animationDelay:Math.random()*3+"s"});
-  st.appendChild(s);
-}
-for(let i=0;i<10;i++){
-  const s=document.createElement("span"); s.className="spark"; s.textContent="✦";
-  Object.assign(s.style,{left:Math.random()*100+"%",top:Math.random()*70+"%",fontSize:(10+Math.random()*12)+"px",animationDelay:Math.random()*4+"s"});
-  st.appendChild(s);
-}
-
-/* pita berjalan */
-const pita = DATA.pita.map(t=>`<span>${esc(t)}</span>`).join("");
-$("#track").innerHTML = pita+pita+pita+pita;
-
-/* ilustrasi kartu otomatis */
-const PAL = [
-  ["#0b1a3a","#2f6fed","#38e1ff","#12306b","#1d4ed8"],
-  ["#1a1033","#7c3aed","#f4a259","#3b1d6e","#6d28d9"],
-  ["#0b2a33","#0891b2","#a5f3fc","#0e4a5c","#0e7490"],
-  ["#0a1226","#1e3a8a","#e0f2fe","#172554","#1e40af"],
-  ["#0d2a22","#059669","#f4a259","#064e3b","#047857"],
-  ["#2a0f2e","#c026d3","#38e1ff","#581c63","#a21caf"]
-];
-function art(i){
-  const [sky,glow,moon,m1,m2] = PAL[i%PAL.length];
-  let stars=""; for(let k=0;k<18;k++){ stars+=`<circle cx="${(k*53+i*37)%400}" cy="${(k*29+i*13)%110}" r="${k%3?1.2:2}" fill="#fff" opacity=".8"/>`; }
-  const mx = [300,110,280,90,320,200][i%6];
-  return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g${i}" cx="${mx/4}%" cy="30%" r="80%"><stop offset="0" stop-color="${glow}"/><stop offset="1" stop-color="${sky}"/></radialGradient></defs>
-  <rect width="400" height="200" fill="url(#g${i})"/>${stars}
-  <circle cx="${mx}" cy="62" r="38" fill="${moon}"/><circle cx="${mx-12}" cy="54" r="7" fill="#000" opacity=".1"/><circle cx="${mx+14}" cy="72" r="9" fill="#000" opacity=".1"/>
-  <path d="M0 150 L50 100 L90 135 L140 80 L190 130 L240 90 L290 135 L340 95 L400 130 V200 H0Z" fill="${m2}" opacity=".85"/>
-  <path d="M0 170 L60 130 L120 165 L180 120 L250 168 L310 128 L400 160 V200 H0Z" fill="${m1}"/>
-  <g fill="#fff" opacity=".9"><circle cx="40" cy="180" r="18"/><circle cx="70" cy="174" r="22"/><circle cx="330" cy="182" r="18"/><circle cx="362" cy="176" r="22"/></g></svg>`;
-}
-
-/* map */
-const stCls = s => s==="Aktif"?"gr":s==="Segera"?"or":"vi";
-$("#mapList").innerHTML = DATA.map.map((m,i)=>{
-  const href = m.placeId ? `https://www.roblox.com/games/${encodeURIComponent(m.placeId)}` : "";
-  const tagName = href ? "a" : "div";
-  return `<${tagName} class="card reveal" ${href?`href="${href}" target="_blank" rel="noopener"`:""}>
-    <div class="thumb">${m.gambar?`<img src="${esc(m.gambar)}" alt="">`:art(m.tema??i)}<span class="tg ${stCls(m.status)}">${esc(m.status)}</span></div>
-    <div class="body"><h3>${esc(m.nama)}</h3><div class="tags">${m.tag.map(t=>`<span class="tg">${esc(t)}</span>`).join("")}</div>
-    <div class="cardfoot"><p>${esc(m.isi)}</p><span class="arrow">${href?"▶":"→"}</span></div></div>
-  </${tagName}>`;}).join("");
-
-/* orbit */
-const ow = $("#orbWrap");
-DATA.orbit.forEach((o,i)=>{
-  const a = -Math.PI/2 + i*2*Math.PI/DATA.orbit.length;
-  const b = document.createElement("button");
-  b.className="orb-node"; b.dataset.i=i;
-  b.style.left = (50+36*Math.cos(a))+"%"; b.style.top = (50+36*Math.sin(a))+"%";
-  b.innerHTML = `<b>${i+1}</b><small>${esc(o.kode)}</small>`;
-  ow.appendChild(b);
-});
-let orbI=0, orbTimer;
-function showOrb(i){
-  orbI=i;
-  document.querySelectorAll(".orb-node").forEach(n=>n.classList.toggle("on", +n.dataset.i===i));
-  const o=DATA.orbit[i];
-  $("#orbPanel").innerHTML=`<h3>${esc(o.judul)}</h3><p>${esc(o.isi)}</p><div class="meta">🕒 ${esc(o.meta)}</div>`;
-}
-ow.addEventListener("click",e=>{const b=e.target.closest(".orb-node"); if(b){clearInterval(orbTimer); showOrb(+b.dataset.i);}});
-showOrb(0);
-orbTimer=setInterval(()=>showOrb((orbI+1)%DATA.orbit.length),4500);
-
-/* fakta */
-$("#facts").innerHTML = DATA.fakta.map(f=>`<div class="fact"><b>${esc(f.angka)}</b><span>${esc(f.label)}</span></div>`).join("");
-
-/* event */
 const now=new Date();
 const evs=DATA.event.map(e=>({...e,d:wib(e.tanggal)})).sort((a,b)=>a.d-b.d);
-const up=evs.filter(e=>e.d>now), nx=up[0];
-if(nx){
-  $("#nextEvent").innerHTML=`<div style="position:relative;z-index:1"><span class="tg or">Event Terdekat</span><h3>${esc(nx.judul)}</h3><p>${tgl(nx.d)} · ${jam(nx.d)} · 📍 ${esc(nx.lokasi)}</p></div>
-  <div class="cd"><div><b id="cD">0</b><span>Hari</span></div><div><b id="cH">0</b><span>Jam</span></div><div><b id="cM">0</b><span>Menit</span></div><div><b id="cS">0</b><span>Detik</span></div></div>`;
-  const tick=()=>{let t=Math.max(0,nx.d-new Date())/1000;const p=n=>String(Math.floor(n)).padStart(2,"0");
-    $("#cD").textContent=Math.floor(t/86400);t%=86400;$("#cH").textContent=p(t/3600);t%=3600;$("#cM").textContent=p(t/60);$("#cS").textContent=p(t%60);};
-  tick(); setInterval(tick,1000);
-} else $("#nextEvent").innerHTML=`<div style="position:relative;z-index:1"><h3>Belum ada event</h3><p>Pantau terus Discord kami.</p></div>`;
-$("#eventList").innerHTML=[...up,...evs.filter(e=>e.d<=now).reverse()].map(e=>{const p=e.d<=now;return `<article class="card reveal ${p?"past":""}"><div class="ev">
+$("#evList").innerHTML=[...evs.filter(e=>e.d>now),...evs.filter(e=>e.d<=now).reverse()].map(e=>{const p=e.d<=now;return `<div class="card ev ${p?"past":""}">
   <div class="cal"><b>${BLN[e.d.getMonth()]}</b><span>${e.d.getDate()}</span></div>
-  <div><div class="tags">${p?'<span class="tg">Selesai</span>':'<span class="tg gr">Akan datang</span>'}<span class="tg">🕒 ${jam(e.d)}</span></div>
-  <h3>${esc(e.judul)}</h3><p>${esc(e.isi)}</p><div class="tags" style="margin:12px 0 0"><span class="tg">📍 ${esc(e.lokasi)}</span>${e.hadiah?`<span class="tg or">🎁 ${esc(e.hadiah)}</span>`:""}</div></div>
-</div></article>`}).join("");
-$("#newsList").innerHTML=[...DATA.pengumuman].sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).map(n=>`<article class="card news reveal"><div class="body">
-  <div class="tags"><span class="tg vi">${esc(n.label)}</span></div><div class="date">${tgl(wib(n.tanggal))}</div><h3>${esc(n.judul)}</h3><p>${esc(n.isi)}</p></div></article>`).join("");
+  <div><h3>${esc(e.judul)}</h3><p>${esc(e.isi)}</p><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${p?'<span class="chip">Selesai</span>':'<span class="chip g">Akan datang</span>'}<span class="chip">${esc(e.lokasi)}</span></div></div></div>`}).join("");
+
+/* map */
+const PAL=[["#0b1a3a","#2f6fed","#38e1ff"],["#1a1033","#7c3aed","#f4a259"],["#0b2a33","#0891b2","#a5f3fc"],["#0a1226","#1e3a8a","#e0f2fe"],["#0d2a22","#059669","#f4a259"],["#2a0f2e","#c026d3","#38e1ff"]];
+const art=i=>{const [a,b,c]=PAL[i%PAL.length];let g="";for(let k=0;k<9;k++)g+=`<path d="M${k*25} 0V200M0 ${k*25}H200" stroke="${c}" stroke-opacity=".12"/>`;
+  return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="t${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="200" height="200" fill="url(#t${i})"/>${g}
+  <g transform="translate(100 112)"><path d="M0 -46 L40 -23 L0 0 L-40 -23Z" fill="${c}" fill-opacity=".9"/><path d="M-40 -23 L0 0 L0 46 L-40 23Z" fill="${b}"/><path d="M40 -23 L0 0 L0 46 L40 23Z" fill="${a}"/><ellipse cx="0" cy="-23" rx="11" ry="6" fill="#fff" fill-opacity=".85"/></g></svg>`};
+const stC=s=>s==="Aktif"?"g":s==="Segera"?"y":"b";
+$("#groupLink").style.display=DATA.grupRoblox?"":"none";if(DATA.grupRoblox)$("#groupLink").href=DATA.grupRoblox;
+const drawMaps=(q="")=>{$("#mapList").innerHTML=DATA.map.map((m,i)=>({m,i})).filter(({m})=>!q||(m.nama+m.tag).toLowerCase().includes(q)).map(({m,i})=>{
+  const href=m.placeId?`https://www.roblox.com/games/${encodeURIComponent(m.placeId)}`:"";
+  return `<a class="tile" ${href?`href="${href}" target="_blank" rel="noopener"`:`href="#map" aria-disabled="true"`}>
+    <div class="th">${m.gambar?`<img class="cover" src="${esc(m.gambar)}" alt="" loading="lazy">`:art(m.tema??i)}${m.logo?`<img class="logo" src="${esc(m.logo)}" alt="">`:""}
+      <span class="chip ${stC(m.status)}">${esc(m.status)}</span>
+      <span class="play-ov">${href?'<span class="btn play sm full">▶ Main</span>':'<span class="btn sec sm full">Link segera</span>'}</span></div>
+    <h3>${esc(m.nama)}</h3><div class="meta"><span>${esc(m.tag)}</span></div></a>`}).join("")||'<div class="empty" style="grid-column:1/-1">Map tidak ditemukan</div>'};
+drawMaps();
+
+/* pengumuman */
+const lc={Event:"r",Info:"b",Aturan:"y"};
+$("#newsList").innerHTML=[...DATA.pengumuman].sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).map(n=>`<div class="card news"><span class="chip ${lc[n.label]||""}">${esc(n.label)}</span><div class="date">${tgl(wib(n.tanggal))}</div><h3>${esc(n.judul)}</h3><p>${esc(n.isi)}</p></div>`).join("");
 
 /* script */
 let kat="Semua";
-$("#katF").innerHTML=["Semua",...new Set(DATA.script.map(s=>s.kategori))].map(k=>`<button class="filter ${k===kat?"on":""}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
-const ICON={Data:"📊",Map:"🗺️",Efek:"✨",UI:"🖼️"};
-function rScript(){
-  const q=$("#q").value.toLowerCase().trim();
-  const l=DATA.script.map((s,i)=>({...s,i})).filter(s=>(kat==="Semua"||s.kategori===kat)&&(!q||(s.judul+s.isi+s.kategori+s.pembuat).toLowerCase().includes(q)));
-  $("#scriptList").innerHTML=l.length?l.map(s=>`<article class="card"><div class="body">
-    <div class="code-ic">${ICON[s.kategori]||"📜"}</div><h3 style="font-size:1.35rem">${esc(s.judul)}</h3>
-    <div class="tags"><span class="tg vi">${esc(s.kategori)}</span><span class="tg">Luau</span></div><p>${esc(s.isi)}</p>
-    <div class="cardfoot"><span class="seller">oleh ${esc(s.pembuat)}</span><button class="pill gh sm" data-o="${s.i}">Lihat Kode</button></div></div></article>`).join(""):`<div class="empty">Script tidak ditemukan 🛸</div>`;
-}
-$("#katF").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;kat=b.dataset.k;document.querySelectorAll("#katF .filter").forEach(x=>x.classList.toggle("on",x===b));rScript();});
-$("#q").addEventListener("input",rScript); rScript();
+$("#katTabs").innerHTML=["Semua",...new Set(DATA.script.map(s=>s.kategori))].map(k=>`<button class="tab ${k===kat?"on":""}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
+const drawScripts=()=>{const q=($("#q").value||"").toLowerCase().trim();
+  const l=DATA.script.map((s,i)=>({...s,i})).filter(s=>(kat==="Semua"||s.kategori===kat)&&(!q||(s.judul+s.isi+s.kategori).toLowerCase().includes(q)));
+  $("#scriptList").innerHTML=l.length?l.map(s=>`<div class="card srow"><div class="ic">.lua</div><div><h3>${esc(s.judul)}</h3><p>${esc(s.isi)} · <span class="chip">${esc(s.kategori)}</span> · oleh ${esc(s.pembuat)}</p></div><button class="btn sec sm" data-o="${s.i}">Lihat kode</button></div>`).join(""):'<div class="empty">Script tidak ditemukan</div>'};
+$("#katTabs").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;kat=b.dataset.k;document.querySelectorAll("#katTabs .tab").forEach(x=>x.classList.toggle("on",x===b));drawScripts()};
+$("#q").oninput=drawScripts;drawScripts();
 let cur=null;
-$("#scriptList").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(!b)return;cur=DATA.script[b.dataset.o];
-  $("#mT").textContent=cur.judul;$("#mC").textContent=cur.kode.replace(/\t/g,"    ");$("#mI").textContent="📂 Taruh di: "+cur.tempat;$("#modal").classList.add("open");});
-const cls=()=>$("#modal").classList.remove("open");
-$("#mX").onclick=cls; $("#modal").onclick=e=>{if(e.target.id==="modal")cls()}; document.addEventListener("keydown",e=>{if(e.key==="Escape")cls()});
-$("#mCopy").onclick=async()=>{try{await navigator.clipboard.writeText(cur.kode)}catch{const t=document.createElement("textarea");t.value=cur.kode;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}
-  $("#toast").classList.add("show");setTimeout(()=>$("#toast").classList.remove("show"),1700);};
+$("#scriptList").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;cur=DATA.script[b.dataset.o];$("#mT").textContent=cur.judul;$("#mC").textContent=cur.kode.replace(/\t/g,"    ");$("#mI").textContent="Taruh di: "+cur.tempat;$("#codeModal").classList.add("open")};
+const close=()=>{$("#codeModal").classList.remove("open");$("#imgModal").classList.remove("open")};
+$("#mX").onclick=close;$("#codeModal").onclick=e=>{if(e.target.id==="codeModal")close()};document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+$("#mCopy").onclick=async()=>{try{await navigator.clipboard.writeText(cur.kode)}catch{const t=document.createElement("textarea");t.value=cur.kode;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}$("#toast").classList.add("show");setTimeout(()=>$("#toast").classList.remove("show"),1500)};
+
+/* global search */
+$("#gsearch").oninput=e=>{const q=e.target.value.toLowerCase().trim();drawMaps(q);$("#q").value=e.target.value;drawScripts()};
+$("#gsearch").onkeydown=e=>{if(e.key==="Enter")location.hash="map"};
 
 /* jual beli */
 $("#rules").innerHTML=DATA.aturan.map(r=>`<li>${esc(r)}</li>`).join("");
 let jen="Semua";
-$("#jenisF").innerHTML=["Semua",...new Set(DATA.jualBeli.map(j=>j.jenis))].map(j=>`<button class="filter ${j===jen?"on":""}" data-j="${esc(j)}">${esc(j)}</button>`).join("");
-const jc=j=>j==="Robux"?"gr":j==="Jasa"?"or":"vi";
-function rTrade(){$("#tradeList").innerHTML=DATA.jualBeli.filter(t=>jen==="Semua"||t.jenis===jen).map(t=>{
-  const msg=encodeURIComponent(`Halo, saya tertarik dengan "${t.judul}" dari web ${DATA.nama}.`);
-  return `<article class="card"><div class="body"><div class="tags"><span class="tg ${jc(t.jenis)}">${esc(t.jenis)}</span></div>
-  <h3 style="font-size:1.3rem">${esc(t.judul)}</h3><p>${esc(t.isi)}</p><div class="price">${esc(t.harga)}</div><div class="seller">👤 ${esc(t.penjual)}</div>
-  <a class="pill or sm" style="margin-top:14px" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(t.wa)}?text=${msg}">💬 Hubungi via WA</a></div></article>`}).join("");}
-$("#jenisF").addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(!b)return;jen=b.dataset.j;document.querySelectorAll("#jenisF .filter").forEach(x=>x.classList.toggle("on",x===b));rTrade();});
-rTrade();
+$("#jenisTabs").innerHTML=["Semua",...new Set(DATA.jualBeli.map(j=>j.jenis))].map(j=>`<button class="tab ${j===jen?"on":""}" data-j="${esc(j)}">${esc(j)}</button>`).join("");
+const drawShop=()=>{$("#shopList").innerHTML=DATA.jualBeli.filter(t=>jen==="Semua"||t.jenis===jen).map(t=>`<div class="card item"><div class="pic">${esc(t.ikon)}</div><div class="bd"><span class="chip">${esc(t.jenis)}</span><h3>${esc(t.judul)}</h3><p>${esc(t.isi)}</p><div class="price">${esc(t.harga)}</div><div style="font-size:.8rem;color:var(--muted)">${esc(t.penjual)}</div><a class="btn pri sm full" href="${esc(L.discord)}" target="_blank" rel="noopener">Chat admin di Discord</a></div></div>`).join("")};
+$("#jenisTabs").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;jen=b.dataset.j;document.querySelectorAll("#jenisTabs .tab").forEach(x=>x.classList.toggle("on",x===b));drawShop()};
+drawShop();
 
 /* tim */
-const WR={oranye:"#f4a259",ungu:"#7b7cf0",hijau:"#3fbf7f",abu:"#8f8fb8"};
-$("#staffList").innerHTML=DATA.tim.map(s=>{const c=WR[s.warna]||WR.abu;
-  return `<article class="card staff reveal"><div class="ava" style="border-color:${c};background:${c}33">${esc(s.nama.charAt(0).toUpperCase())}</div>
-  <h3>${esc(s.nama)}</h3><div class="role" style="color:${c}">${esc(s.peran)}</div>${s.userId?`<div class="uid">ID ${esc(s.userId)}</div>
-  <a class="pill gh sm" style="margin-top:14px" target="_blank" rel="noopener" href="https://www.roblox.com/users/${encodeURIComponent(s.userId)}/profile">Profil Roblox</a>`:""}</article>`}).join("");
+const WR={biru:"#335fff",hijau:"#00b06f",emas:"#f7b500",abu:"#8b93a8"};
+$("#teamCount").textContent=DATA.tim.length+" orang";
+$("#staffList").innerHTML=DATA.tim.map(s=>{const inner=`<div class="ava" style="--c:${WR[s.warna]||WR.abu}">${esc(s.nama.charAt(0).toUpperCase())}</div><b>${esc(s.nama)}</b><span>${esc(s.peran)}</span>`;
+  return s.userId?`<a class="fr" href="https://www.roblox.com/users/${encodeURIComponent(s.userId)}/profile" target="_blank" rel="noopener">${inner}</a>`:`<div class="fr">${inner}</div>`}).join("");
 
 /* gabung */
-$("#joinList").innerHTML=DATA.gabung.map(g=>`<article class="card reveal"><div class="jc"><div class="ic">${g.ikon}</div><div style="flex:1"><h3>${esc(g.nama)}</h3><p>${esc(g.isi)}</p></div>
-  <a class="pill ${g.utama?"or":"gh"} sm" target="_blank" rel="noopener" href="${esc(g.link)}">${esc(g.tombol)}</a></div></article>`).join("");
+const SOC=[
+  {nama:"Discord", isi:"Server utama: info, event, sharing script.", link:L.discord, bg:"#5865f2", svg:'<path d="M19.5 5.5A17 17 0 0 0 15.4 4l-.5 1a15 15 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.1 1.5C2 9.4 1.3 13.2 1.6 17a17 17 0 0 0 5 2.5l1.1-1.7a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.7a17 17 0 0 0 5-2.5c.4-4.4-.7-8.2-2.9-11.5zM8.7 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z" fill="#fff"/>'},
+  {nama:"TikTok", isi:"@kudusrobloxcommunity — cuplikan event dan update.", link:L.tiktok, bg:"#000", svg:'<path d="M16.5 3c.3 2.2 1.6 3.6 3.8 3.8v3a7 7 0 0 1-3.8-1.2v6.1A5.7 5.7 0 1 1 10.8 9v3.1a2.6 2.6 0 1 0 2.6 2.6V3h3.1z" fill="#fff"/>'},
+  {nama:"Grup TikTok", isi:"Channel grup TikTok untuk ngobrol santai.", link:L.tiktokGrup, bg:"#fe2c55", svg:'<path d="M4 5h16v11H8l-4 4z" fill="#fff"/>'},
+  {nama:"Donasi Saweria", isi:"Dukung server dan pengembangan map.", link:L.saweria, bg:"#f7b500", svg:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="#fff"/>'}
+];
+$("#joinList").innerHTML=SOC.map(s=>`<a class="card jc" href="${esc(s.link)}" target="_blank" rel="noopener"><span class="lg" style="background:${s.bg}"><svg width="24" height="24" viewBox="0 0 24 24">${s.svg}</svg></span><span><h3>${esc(s.nama)}</h3><p>${esc(s.isi)}</p></span><span class="go">→</span></a>`).join("");
 
-/* nav */
-$("#burger").onclick=()=>$("#menu").classList.toggle("open");
-document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>$("#menu").classList.remove("open"));
-const hdr=$("#hdr"); const onS=()=>hdr.classList.toggle("scrolled",scrollY>40); addEventListener("scroll",onS); onS();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+/* menu aktif */
 const links=[...document.querySelectorAll("#menu a")];
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==="proses"?"games":e.target.id;links.forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+id))}}),{rootMargin:"-45% 0px -50% 0px"});
-document.querySelectorAll("section,.hero").forEach(s=>so.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section").forEach(s=>so.observe(s));
+}
 </script>
 </body>
 </html>
