@@ -418,9 +418,9 @@ $("#masuk").onclick=async()=>{
     const gagal=new URLSearchParams(location.search).has("error")||location.hash.includes("error=");
     sb=supabase.createClient(SUPABASE_URL,SUPABASE_KUNCI_PUBLIK,{auth:{flowType:"pkce"}});
     const{data:{session}}=await sb.auth.getSession();
-    if(!session)return pintu(gagal?"Login Discord dibatalkan atau gagal. Silakan coba lagi.":"Khusus admin Kudus Roblox Community.",{masuk:true});
+    if(!session)return pintu(gagal?"Login Discord dibatalkan atau gagal. Silakan coba lagi.":"Khusus admin KRC. Hanya akun Discord admin yang terdaftar yang bisa masuk.",{masuk:true});
     const{data:d,error}=await sb.rpc("klaim_akses");lempar(error);
-    if(!d.length)return pintu("Anda tidak punya akses. Akun Discord ini tidak ada di daftar admin KRC. Hubungi Ray kalau ini keliru.",{ganti:true});
+    if(!d.length)return pintu("Akses ditolak. Akun Discord ini tidak terdaftar sebagai admin KRC. Hubungi Ray kalau ini keliru.",{ganti:true});
     await buka(d[0]);
     let akhir=Date.now();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&aku&&Date.now()-akhir>6e4&&!document.querySelector("dialog[open]")&&!$("#iCepat")?.value&&tabKini!=="admin"){akhir=Date.now();segarkan().catch(x=>pesan(x.message))}});
   }catch(x){pintu(x.message+" Muat ulang halaman untuk mencoba lagi.",{ganti:!!sb})}
